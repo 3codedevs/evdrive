@@ -24,6 +24,9 @@ Open `#ride`, `#drive` or `#teams` to land on a seat directly. These are the lin
 ## Colour
 Bottle green (recycled glass) for the hero, the sideways trip and the footer. Sea-glass green for the page. Charge lime only for what is live: the main button on green, the battery bars, the highlighted cars on the map.
 
+## Type
+**Tektur** for headings, figures and the wordmark: a squared face that reads like a car's dashboard readout. **Archivo** for everything else. Both are free Google Fonts. Five other pairings were set side by side before choosing (`research/fonts/specimen.png`); the old pair, Clash Display and Onest, is one of the most common choices right now and read as generic.
+
 ## Sections
 1. **Hero on a live city map**: an animated night map (drawn in code, `src/map.js`) fills the hero. Electric cars drive the streets and chargers pulse. Each seat plays its own scene on the map: a car coming to pick you up (Ride), a request and then a trip (Drive), or three cars arriving at one office (Teams). The seat switch in the nav (a sliding green pill) swaps the headline word by word, the buttons and the example app screen. There is a "Pause the map" button, and the map stops on its own once it is off screen.
 2. **Word band**: two huge rows ("No petrol, No exhaust, No engine noise..." and "No oil changes, Just a plug") slide in opposite directions as you scroll, and lean with scroll speed.

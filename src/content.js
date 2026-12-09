@@ -91,7 +91,7 @@ export const STEPS = {
    They run through the open strip between the headline and the app screen. */
 export const MAP = {
   ride: { label: 'You', trips: [[[16, 4], [12, 4], [12, 9]]] },
-  drive: { label: 'Request', trips: [[[12, 12], [11, 12], [11, 7]], [[11, 7], [12, 7], [12, 4], [15, 4]]], chain: true },
+  drive: { labels: ['Pickup', 'Drop-off'], trips: [[[13, 12], [12, 12], [12, 7]], [[12, 7], [12, 4], [15, 4]]], chain: true },
   teams: { label: 'Office', trips: [[[17, 4], [12, 4], [12, 8]], [[14, 12], [12, 12], [12, 8]], [[9, 11], [11, 11], [11, 8], [12, 8]]] }
 };
 
