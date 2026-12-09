@@ -101,17 +101,17 @@ export function createMap(host, { still }) {
     trails.replaceChildren();
     $$hl.forEach((c) => c.remove());
     $$hl = [];
-    const { label, labels, trips, chain } = MAP[seat];
+    const { label, trips, chain } = MAP[seat];
 
     // Pins at every destination
     const ends = [...new Set(trips.map((t) => t.at(-1).join(',')))].map((k) => k.split(',').map(Number));
-    const pins = ends.map(([ix, iy], k) => {
+    const pins = ends.map(([ix, iy]) => {
       const [x, y] = node(ix, iy);
       const g = el('g', { class: 'map__pin', transform: `translate(${x} ${y})` }, overlay);
       el('circle', { r: 28, class: 'map__pin-ring' }, g);
       el('circle', { r: 11, class: 'map__pin-dot' }, g);
       const t = el('text', { x: 0, y: -40, class: 'map__pin-label', transform: 'rotate(9)' }, g);
-      t.textContent = labels ? labels[k] : label;
+      t.textContent = label;
       return g;
     });
 

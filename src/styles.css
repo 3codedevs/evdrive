@@ -82,7 +82,7 @@ html:not(.js) .map__toggle { display: none; }
 .screen { margin: 0; justify-self: end; width: 100%; max-width: 400px; background: none; overflow: visible; }
 .screen__card { display: grid; gap: var(--space-md); padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); box-shadow: var(--shadow-float); }
 .screen__status { font-weight: 600; color: var(--color-ink-2); }
-.screen__big { font: 700 var(--text-figure)/0.9 var(--font-display); letter-spacing: -0.01em; }
+.screen__big { font: 700 clamp(3rem, 3.4vw + 1rem, 5rem)/0.9 var(--font-display); letter-spacing: -0.01em; white-space: nowrap; }
 .screen__rows { margin: 0; display: grid; }
 .screen__rows > div { display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule); }
 .screen__rows dt { color: var(--color-muted); }
