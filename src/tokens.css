@@ -1,0 +1,33 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 3.4vw + 0.75rem, 3.75rem); --text-display: clamp(2.75rem, 4.4vw + 1rem, 5.25rem);
+  --text-section: clamp(2.25rem, 2.6vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-figure: clamp(3.5rem, 6vw + 1rem, 7rem); --text-wordmark-xl: clamp(3rem, 22vw, 19rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(48% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1360px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px; --nav-h: 72px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* Paper: sea glass, the frosted green of recycled glass worn smooth */
+  --color-paper: oklch(96.8% 0.012 165); --color-paper-2: oklch(93.5% 0.02 163); --color-paper-3: oklch(89.5% 0.026 163);
+  /* Ink: a green so dark it reads as black */
+  --color-ink: oklch(20% 0.03 172); --color-ink-2: oklch(34% 0.032 170); --color-muted: oklch(46% 0.03 168);
+  --color-rule: oklch(84% 0.022 165);
+  /* The field: bottle green, recycled glass. Text on it takes the paper colour. */
+  --color-field: oklch(41% 0.085 162); --color-field-2: oklch(36% 0.075 163); --color-field-deep: oklch(73% 0.115 155); --color-field-ink: var(--color-paper); --color-field-muted: oklch(85% 0.04 160);
+  /* The city at night: the hero map */
+  --color-night: oklch(20% 0.035 168); --color-street: oklch(28% 0.04 166); --color-avenue: oklch(35% 0.05 164); --color-block: oklch(24.5% 0.038 167); --color-park: oklch(29% 0.065 150); --color-car: oklch(70% 0.03 165);
+  /* The charge: lime, only for what is live (the primary action on green, the charge bars, the energy pulses) */
+  --color-charge: oklch(90% 0.19 128); --color-charge-ink: var(--color-ink);
+  /* The accent on light paper: a deep leaf green for numerals and focus */
+  --color-accent: oklch(44% 0.12 152); --color-accent-ink: var(--color-paper); --color-focus: oklch(42% 0.15 150);
+
+  --font-display: "Clash Display", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-display);
+
+  --radius-card: 14px; --radius-inner: 8px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: 0 1px 2px oklch(20% 0.02 248 / 0.08); --shadow-float: 0 24px 48px oklch(10% 0.03 168 / 0.45); --color-scrim: oklch(15% 0.03 168 / 0.7);
+  --tracking-display: -0.01em;
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EVDrive app demo</title>
+  <meta name="description" content="Tap through the EVDrive app: book a ride, drive a shift, or book rides for your team. Example data only.">
+  <meta name="theme-color" content="#1f5a45">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5a45'/%3E%3Cpath d='M18 5 9 18h6l-2 9 10-14h-6z' fill='%23c8f169'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/demo/demo.css">
+</head>
+<body data-seat="ride">
+  <a class="skip" href="#app">Skip to the demo</a>
+
+  <header class="d-bar">
+    <div class="container d-bar__in">
+      <a class="wordmark" href="/" aria-label="EVDrive, back to the site">EVDrive</a>
+      <nav class="d-seats" aria-label="Which side of the app">
+        <a href="#ride" data-seat-link="ride" aria-current="page">Ride</a>
+        <a href="#drive" data-seat-link="drive">Drive</a>
+        <a href="#teams" data-seat-link="teams">Teams</a>
+      </nav>
+      <a class="d-bar__back" href="/">Back to the site</a>
+    </div>
+  </header>
+
+  <main class="container d-main" id="app">
+    <div class="stage">
+      <div class="phone" data-phone data-mode="peek" role="region" aria-label="EVDrive app">
+        <div class="phone__map" data-map></div>
+        <div class="phone__top" data-top></div>
+        <section class="sheet" data-sheet aria-label="App screen">
+          <noscript><div class="sheet__in"><h2 class="sheet__title">The demo needs JavaScript</h2><p>Turn it on to tap through the app. The rest of the site works without it.</p></div></noscript>
+        </section>
+        <div class="toast" data-toast role="status" aria-live="polite"></div>
+      </div>
+      <p class="visually-hidden" aria-live="polite" data-live></p>
+    </div>
+
+    <aside class="panel" aria-labelledby="panel-title">
+      <h1 id="panel-title" class="panel__title">Try the EVDrive app</h1>
+      <p class="panel__line">Tap through the phone, or jump to any screen. Every name, place and price is an example.</p>
+      <h2 class="panel__h" data-panel-head>Ride: book a car</h2>
+      <ol class="panel__steps" data-steps></ol>
+      <fieldset class="panel__cases">
+        <legend>Try a harder case</legend>
+        <label class="check" data-case="ride"><input type="checkbox" data-toggle="noCars"> No cars free nearby</label>
+        <label class="check" data-case="drive" hidden><input type="checkbox" data-toggle="lowBattery"> Battery at 18%</label>
+        <label class="check" data-case="teams" hidden><input type="checkbox" data-toggle="teamError"> The team fails to load</label>
+      </fieldset>
+      <button class="btn btn--quiet" type="button" data-restart>Start over</button>
+    </aside>
+  </main>
+
+  <script type="module" src="/src/demo/demo.js"></script>
+</body>
+</html>

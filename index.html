@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EVDrive: ride, drive or move your team in an electric car</title>
+  <meta name="description" content="EVDrive is ride-hailing where every car is electric. Book a ride, apply to drive, or open an account for your team.">
+  <meta name="theme-color" content="#1f5a45">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5a45'/%3E%3Cpath d='M18 5 9 18h6l-2 9 10-14h-6z' fill='%23c8f169'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-seat="ride">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav__in">
+      <a class="wordmark" href="#ride" aria-label="EVDrive, home">EVDrive</a>
+      <nav class="seats" aria-label="Choose your seat">
+        <a href="#ride" data-seat-link="ride" aria-current="page">Ride</a>
+        <a href="#drive" data-seat-link="drive">Drive</a>
+        <a href="#teams" data-seat-link="teams">Teams</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero: the bottle-green field. Headline, line, actions and sample screen change with the seat. -->
+    <section class="hero dark" aria-labelledby="hero-title" data-hero>
+      <div class="hero__map" data-map></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-title" class="hero__title" data-hero-title>Every EVDrive car runs on a battery.</h1>
+          <p class="hero__line" data-hero-line>Book a ride and an electric car comes to you.</p>
+          <div class="hero__actions">
+            <a class="btn" href="#start" data-hero-primary>Get the app</a>
+            <a class="btn btn--quiet" href="#trip" data-hero-secondary>Measure a trip</a>
+          </div>
+        </div>
+
+        <figure class="screen" data-slot="app-screen" aria-label="Example screen from the EVDrive app">
+          <div class="screen__card" data-keep>
+            <p class="screen__status" data-screen-status>Your car is on the way</p>
+            <p class="screen__big num" data-screen-big>4 min</p>
+            <dl class="screen__rows" data-screen-rows>
+              <div><dt>Pickup</dt><dd>Example Street</dd></div>
+              <div><dt>Drop-off</dt><dd>Example Office</dd></div>
+              <div><dt>Car</dt><dd>Electric hatchback</dd></div>
+              <div><dt>Battery</dt><dd>78%</dd></div>
+            </dl>
+            <div class="screen__charge" aria-hidden="true"><span data-screen-charge style="--level: 0.78"></span></div>
+            <span class="screen__action" data-screen-action>Share trip</span>
+          </div>
+          <figcaption class="screen__cap">Example screen, before the app ships. <a href="/demo.html">Try the app demo</a></figcaption>
+        </figure>
+      </div>
+      <button class="map__toggle" type="button" data-map-toggle>Pause the map</button>
+    </section>
+
+
+    <!-- 2. A band of what an electric car leaves out, moved by your scrolling -->
+    <section class="band" aria-label="What an electric car leaves out">
+      <div class="band__row" data-band="1"><span>No petrol</span><span class="band__bolt" aria-hidden="true"></span><span class="band__hollow">No exhaust</span><span class="band__bolt" aria-hidden="true"></span><span>No engine noise</span><span class="band__bolt" aria-hidden="true"></span><span class="band__hollow">No fuel queues</span><span class="band__bolt" aria-hidden="true"></span><span>No petrol</span><span class="band__bolt" aria-hidden="true"></span><span class="band__hollow">No exhaust</span></div>
+      <div class="band__row" data-band="2" aria-hidden="true"><span class="band__hollow">No oil changes</span><span class="band__bolt"></span><span>Just a plug</span><span class="band__bolt"></span><span class="band__hollow">No oil changes</span><span class="band__bolt"></span><span>Just a plug</span><span class="band__bolt"></span><span class="band__hollow">No oil changes</span><span class="band__bolt"></span><span>Just a plug</span></div>
+    </section>
+
+    <!-- 3. One trip, sideways: pinned on wide screens, the track slides left as you scroll and a car drives the road -->
+    <section class="ride dark" id="steps" aria-labelledby="steps-title">
+      <div class="ride__pin">
+        <div class="container ride__head">
+          <h2 id="steps-title" data-steps-head>One trip, start to finish</h2>
+          <p class="ride__battery"><span>Example battery</span> <b class="num" data-ride-battery>78%</b></p>
+        </div>
+        <ol class="ride__track" data-ride-track data-steps-list>
+          <li class="stop"><span class="stop__n">1</span><h3>Request</h3><p>Set your drop-off and see which electric car is coming.</p></li>
+          <li class="stop"><span class="stop__n">2</span><h3>Pickup</h3><p>Check the plate and the driver, then get in.</p></li>
+          <li class="stop"><span class="stop__n">3</span><h3>Ride</h3><p>No engine noise, no fumes, a cabin that stays quiet.</p></li>
+          <li class="stop"><span class="stop__n">4</span><h3>Arrive</h3><p>Rate the trip and the car moves on to its next rider.</p></li>
+        </ol>
+        <div class="ride__road" aria-hidden="true"><span class="ride__car" data-ride-car></span></div>
+      </div>
+    </section>
+
+    <!-- 4. A quiet moment: the photograph, full width -->
+    <figure class="still container" data-slot="charging" data-alt="An electric car charging at the kerb at dusk">
+      <img src="/img/charge-1920.jpg" srcset="/img/charge-1280.jpg 1280w, /img/charge-1920.jpg 1920w" sizes="(min-width: 85rem) 1360px, 100vw" width="1920" height="1277" loading="lazy" alt="A charging cable plugged into a grey electric car at the kerb, city lights blurred behind" style="object-position: 62% 50%" data-photo>
+      <figcaption class="still__cap" data-keep>Between trips, a plug instead of a pump.</figcaption>
+    </figure>
+
+    <!-- 2. The trip meter: a real calculation, its assumptions printed under it -->
+    <section class="trip" id="trip" aria-labelledby="trip-title">
+      <div class="container trip__grid">
+        <div class="trip__head">
+          <h2 id="trip-title" data-split>Your trip, in kilowatt&#8209;hours</h2>
+          <p>Slide to your usual distance and see what an electric car spends, and what a petrol one would have burned.</p>
+          <div class="meter">
+            <label for="km">Trip length</label>
+            <output for="km" class="meter__out num" data-km-out>12&nbsp;km</output>
+            <input id="km" type="range" min="1" max="60" value="12" step="1" data-km>
+          </div>
+        </div>
+        <dl class="figures" data-figures>
+          <div><dt><span class="num" data-fig="kwh">2.0</span>&nbsp;kWh</dt><dd>from the car’s battery</dd></div>
+          <div><dt><span class="num" data-fig="litres">0.96</span>&nbsp;litres</dt><dd>of petrol a typical car would burn</dd></div>
+          <div><dt><span class="num" data-fig="co2">2.2</span>&nbsp;kg</dt><dd>of CO₂ that would leave its exhaust</dd></div>
+        </dl>
+      </div>
+      <p class="container trip__note">Assumes a small electric car using 0.17&nbsp;kWh a kilometre, a petrol car using 8&nbsp;litres per 100&nbsp;km, and 2.3&nbsp;kg of CO₂ from each litre burned.</p>
+    </section>
+    <!-- 3. Regenerative braking: the car recycles its own energy. Pinned and scrubbed on wide screens. -->
+    <section class="loop dark" id="loop" aria-labelledby="loop-title">
+      <div class="loop__pin">
+        <div class="container loop__grid">
+          <div class="loop__text">
+            <h2 id="loop-title" data-split>Slowing down charges the battery</h2>
+            <ol class="loop__stages">
+              <li data-stage="0" class="is-on"><h3>Pulling away</h3><p>The battery powers the motor that turns the wheels.</p></li>
+              <li data-stage="1"><h3>Lifting off</h3><p>Ease off the pedal and the motor turns into a generator.</p></li>
+              <li data-stage="2"><h3>Slowing down</h3><p>The wheels drive it, sending energy back into the battery instead of brake heat.</p></li>
+            </ol>
+          </div>
+          <figure class="flow" role="img" aria-label="Diagram of regenerative braking: energy flows from the battery to the motor to the wheels, then back from the wheels to the battery when the car slows">
+            <div class="flow__track" aria-hidden="true">
+              <div class="flow__node"><span class="flow__cell"><span class="flow__level" data-flow-level></span></span>Battery</div>
+              <div class="flow__wire"><span class="flow__pulse" data-pulse></span><span class="flow__pulse" data-pulse></span></div>
+              <div class="flow__node"><span class="flow__ring" data-flow-motor></span>Motor</div>
+              <div class="flow__wire"><span class="flow__pulse" data-pulse></span><span class="flow__pulse" data-pulse></span></div>
+              <div class="flow__node"><span class="flow__wheel" data-flow-wheel></span>Wheels</div>
+            </div>
+            <figcaption class="flow__cap" data-flow-cap>Energy out to the wheels</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 5. What happens to an EV battery after the car: general facts, not EVDrive claims -->
+    <section class="after" id="after" aria-labelledby="after-title">
+      <div class="container">
+        <h2 id="after-title" data-split>Where an EV battery goes next</h2>
+        <p class="after__intro">A car battery that can no longer do a full day of trips still has a long way to go.</p>
+        <ol class="after__line">
+          <li><h3>On the road</h3><p>Years of charging and driving, carrying riders across the city.</p></li>
+          <li><h3>A second life</h3><p>Too tired for a car, still good for storing solar power in a building.</p></li>
+          <li><h3>Taken apart</h3><p>Lithium, nickel, cobalt and copper are recovered for new cells.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. The close: three seats as three doors, the open one holds its action -->
+    <section class="start" id="start" aria-labelledby="start-title">
+      <div class="container">
+        <h2 id="start-title" class="start__title" data-split>Start from your seat</h2>
+        <div class="doors">
+          <div class="door" data-door="ride">
+            <a class="door__name" href="#ride" data-seat-link="ride">Ride</a>
+            <div class="door__body">
+              <p class="door__line">Get EVDrive on your phone and book your first electric ride.</p>
+              <p class="door__stores"><span class="fill" data-fill="store-links">App Store and Google Play links to come</span></p>
+            </div>
+          </div>
+
+          <div class="door" data-door="drive">
+            <a class="door__name" href="#drive" data-seat-link="drive">Drive</a>
+            <div class="door__body">
+              <form class="form" data-endpoint="" novalidate aria-label="Apply to drive">
+                <div class="field"><label for="d-name">Full name</label><input id="d-name" name="name" autocomplete="name" required></div>
+                <div class="field"><label for="d-phone">Phone</label><input id="d-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+                <div class="field"><label for="d-city">City</label><input id="d-city" name="city" autocomplete="address-level2" required></div>
+                <div class="field">
+                  <label for="d-licence">Driving licence</label>
+                  <select id="d-licence" name="licence" required>
+                    <option value="">Choose one</option>
+                    <option>I have a full licence</option>
+                    <option>My licence is being processed</option>
+                  </select>
+                </div>
+                <div class="form__end">
+                  <button class="btn" type="submit">Send my application</button>
+                  <p class="form__help" aria-live="polite"></p>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="door" data-door="teams">
+            <a class="door__name" href="#teams" data-seat-link="teams">Teams</a>
+            <div class="door__body">
+              <form class="form" data-endpoint="" novalidate aria-label="Open a team account">
+                <div class="field"><label for="t-company">Company name</label><input id="t-company" name="company" autocomplete="organization" required></div>
+                <div class="field"><label for="t-email">Work email</label><input id="t-email" name="email" type="email" autocomplete="email" required></div>
+                <div class="field">
+                  <label for="t-size">People who will ride</label>
+                  <select id="t-size" name="size" required>
+                    <option value="">Choose one</option>
+                    <option>Up to 10</option>
+                    <option>11 to 50</option>
+                    <option>More than 50</option>
+                  </select>
+                </div>
+                <div class="form__end">
+                  <button class="btn" type="submit">Ask for an account</button>
+                  <p class="form__help" aria-live="polite"></p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot dark">
+    <div class="container foot__in">
+      <p class="foot__mark">EVDrive</p>
+      <nav class="foot__links" aria-label="Seats">
+        <a href="#ride" data-seat-link="ride">Ride</a>
+        <a href="#drive" data-seat-link="drive">Drive</a>
+        <a href="#teams" data-seat-link="teams">Teams</a>
+      </nav>
+      <p class="foot__small">Photograph: <a href="https://commons.wikimedia.org/wiki/File:Close-up_of_an_electric_car_charging._Traffic_lights_in_a_blurry_background.jpg">Ivan Radic</a>, CC BY 2.0, Wikimedia Commons</p>
+      <p class="foot__small">© 2026 EVDrive</p>
+    </div>
+    <p class="foot__giant" aria-hidden="true" data-mark>EVDrive</p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

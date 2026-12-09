@@ -1,0 +1,18 @@
+{
+  "name": "evdrive",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5190 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5190"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.19.0",
+    "vite": "^8.4.2"
+  }
+}

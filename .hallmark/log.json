@@ -1,0 +1,28 @@
+[
+ {
+  "shape": "three seats, one page that rewrites itself",
+  "theme": "custom",
+  "axes": "light/grotesk-heavy/chromatic-copper",
+  "hero": "copper field, word-swap headline, built app screen, cropped wordmark",
+  "nav": "wordmark and seat switch",
+  "footer": "copper band",
+  "imagery": "product built + 1 library photo",
+  "photos": [
+   "Close-up_of_an_electric_car_charging"
+  ],
+  "entry": "index.html",
+  "fingerprint": "hero-switch/meter/steps-photo/doors",
+  "sections": [
+   "hero",
+   "trip meter",
+   "steps + photo",
+   "three doors",
+   "footer"
+  ],
+  "signature": "the seat switch rewriting the headline word by word",
+  "waived": [],
+  "prompt": "BioDrive EV ride-hailing landing for riders, drivers, teams",
+  "date": "2026-12-09",
+  "mode": "build"
+ }
+]
