@@ -1,8 +1,8 @@
-/* Hallmark · shape: three seats, one page that rewrites itself, with the car's energy loop at its middle · genre: editorial · theme: custom · job: try · idea: "One car, three seats, and energy that goes round: the page rewrites itself for rider, driver or team, and shows the car recycling its own power" · vibe: "recycled glass, quiet road, live charge"
+/* Hallmark · shape: three seats, one page that rewrites itself, with a live city map and a driver's day in naira · genre: editorial · theme: custom · job: try · idea: "One car, three seats, and energy that goes round: the page rewrites itself for rider, driver or team" · vibe: "recycled glass, quiet road, live charge"
  * paper: oklch(96.8% 0.012 165) · accent: oklch(44% 0.12 152), charge oklch(90% 0.19 128) on green only · display: Clash Display · body: Onest · hero: a bottle-green field, the headline swaps word by word with the seat, the app screen beside it, the wordmark rising letter by letter at the hero's foot · nav: the wordmark and the seat switch, nothing else · footer: a bottle-green band with the wordmark, the seats and the credit · imagery: the product built (the app screen), a diagram of regenerative braking, one library photograph · signature: the seat switch rewriting the headline word by word
- * axes: light/grotesk-heavy/chromatic-green · posture: committed (bottle green on the hero, the energy loop and the footer; lime only for what is live) · green chosen by the client for recycling, waiving the category-hue caution · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, the client asked for more motion; every animation is tied to something real (the seat, the scroll position, a number changing, energy flowing) and all of it stops under reduced motion */
-/* Hallmark · answered F4: .dark .btn is the same primary recipe re-coloured for the green surfaces, one primary per screen · answered F7: the pill radius on .screen__charge and .flow__wire is the end of a bar, not a box · answered 44d: the band is a scroll-driven strip of short phrases (divs, not prose), its row boxes held to the container while the words run past the edges · waive 77: the band is a one-statement strip by design, its mass is the type itself · answered 59: ten sections because the client asked for a longer page; the FAQ answers stay folded until asked for · answered F4: .modes button[aria-pressed] is the pressed state of a two-way switch, not a second primary button · answered 26a: the demo iframe hands keyboard focus to the app inside it, whose controls carry their own :focus-visible rings; the frame also rings on :focus where the browser applies it (headless Chrome does not) */
+ * axes: light/grotesk-heavy/chromatic-green · posture: committed (bottle green on the hero, the sideways trip and the footer; lime only for what is live) · green chosen by the client for recycling, waiving the category-hue caution · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, the client asked for more motion; every animation is tied to something real (the seat, the scroll position, a number changing, a car on the map) and all of it stops under reduced motion */
+/* Hallmark · answered F4: .dark .btn is the same primary recipe re-coloured for the green surfaces, one primary per screen · answered F7: the pill radius on .screen__charge is the end of a bar, not a box · answered 44d: the band is a scroll-driven strip of short phrases (divs, not prose), its row boxes held to the container while the words run past the edges · waive 77: the band is a one-statement strip by design, its mass is the type itself · answered 59: ten sections because the client asked for a longer page; the FAQ answers stay folded until asked for · answered F4: .modes button[aria-pressed] is the pressed state of a two-way switch, not a second primary button · answered 26a: the demo iframe hands keyboard focus to the app inside it, whose controls carry their own :focus-visible rings; the frame also rings on :focus where the browser applies it (headless Chrome does not) */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -123,31 +123,7 @@ html:not(.js) .map__toggle { display: none; }
 .figures dd { margin: 0; font-size: var(--text-lg); color: var(--color-ink-2); max-width: 20ch; }
 .trip__note { margin-top: var(--space-xl); font-size: var(--text-sm); color: var(--color-muted); }
 
-/* ---------- 3. The energy loop (regenerative braking) ---------- */
-.loop { background: var(--color-field-2); color: var(--color-field-ink); }
-.loop__pin { min-height: 100svh; display: flex; align-items: center; padding-block: var(--space-3xl); }
-.loop__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
-.loop__stages { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: grid; }
-.loop__stages li { padding: var(--space-md) 0 var(--space-md) var(--space-lg); border-left: 3px solid color-mix(in oklab, var(--color-field-muted) 35%, transparent); transition: border-color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out); }
-.js .loop__stages.is-driven li { opacity: 0.45; }
-.js .loop__stages.is-driven li.is-on { opacity: 1; border-left-color: var(--color-charge); }
-.loop__stages h3 { font-size: var(--text-title); font-weight: 600; line-height: 1.15; }
-.loop__stages p { margin-top: var(--space-2xs); color: var(--color-field-muted); max-width: 46ch; }
 
-.flow { margin: 0; }
-.flow__track { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-md); }
-.flow__node { display: grid; justify-items: center; gap: var(--space-sm); font-weight: 600; }
-.flow__cell { position: relative; width: 84px; height: 150px; border: 3px solid var(--color-field-ink); border-radius: 14px; padding: var(--space-2xs); display: flex; align-items: flex-end; }
-.flow__cell::before { content: ""; position: absolute; top: -11px; left: 50%; width: 30px; height: 8px; transform: translateX(-50%); border-radius: 3px 3px 0 0; background: var(--color-field-ink); }
-.flow__level { display: block; width: 100%; height: 100%; border-radius: 8px; background: var(--color-charge); transform-origin: bottom; transform: scaleY(0.7); }
-.flow__ring, .flow__wheel { width: 110px; height: 110px; border-radius: 50%; }
-.flow__ring { border: 10px solid var(--color-field-ink); border-top-color: var(--color-charge); }
-.flow__wheel { border: 14px solid var(--color-ink); outline: 3px solid var(--color-field-ink); outline-offset: -3px; background: radial-gradient(circle, var(--color-field-ink) 0 18%, var(--color-field-2) 19% 100%); }
-.flow__wheel::after { content: ""; display: block; width: 6px; height: 50%; margin: 0 auto; background: var(--color-field-ink); }
-.flow__wire { position: relative; height: 6px; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--color-field-ink) 30%, transparent); overflow: hidden; }
-.flow__pulse { position: absolute; top: 0; left: 0; width: 30%; height: 100%; border-radius: inherit; background: var(--color-charge); }
-.flow__pulse + .flow__pulse { opacity: 0.5; }
-.flow__cap { margin-top: var(--space-xl); text-align: center; font-size: var(--text-lg); font-weight: 600; color: var(--color-charge); }
 
 /* ---------- 2. The band ---------- */
 .band { padding-block: var(--space-3xl); overflow: clip; contain: paint; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
@@ -279,7 +255,7 @@ html:not(.js) .map__toggle { display: none; }
   .hero__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding-block: var(--space-xl); }
   .screen { justify-self: start; }
   .screen__cap { text-align: left; }
-  .trip__grid, .loop__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
+  .trip__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
   .hero__map::after { background: linear-gradient(0deg, var(--color-night) 0%, color-mix(in oklab, var(--color-night) 75%, transparent) 60%, color-mix(in oklab, var(--color-night) 55%, transparent) 100%); }
   .ride__pin { min-height: 0; }
   .ride__track { grid-auto-flow: row; grid-auto-columns: auto; width: auto; }
@@ -288,7 +264,6 @@ html:not(.js) .map__toggle { display: none; }
   .stop { min-height: 0; }
   .still { aspect-ratio: 4 / 3; }
   .still__cap { left: var(--space-md); bottom: var(--space-md); font-size: var(--text-2xl); }
-  .loop__pin { min-height: 0; }
   .after__line { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding: 0 0 0 var(--space-xl); }
   .after__line::before { top: 0; bottom: 0; left: 0; right: auto; width: 4px; height: auto; transform-origin: top; transform: scaleY(var(--drawn, 1)); }
   .after__line li::before { top: var(--space-2xs); left: calc(-1 * var(--space-xl) - 8px); }
@@ -308,12 +283,6 @@ html:not(.js) .map__toggle { display: none; }
   .wordmark { font-size: 1.375rem; }
   .seats a { padding: 0 var(--space-md); }
   .form { grid-template-columns: minmax(0, 1fr); }
-  .flow__cell { width: 56px; height: 100px; }
-  .flow__ring, .flow__wheel { width: 72px; height: 72px; }
-  .flow__ring { border-width: 7px; }
-  .flow__wheel { border-width: 9px; }
-  .flow__track { gap: var(--space-xs); }
-  .flow__node { font-size: var(--text-sm); }
 }
 @media (max-width: 23rem) {
   .seats a { padding: 0 var(--space-sm); font-size: var(--text-sm); }

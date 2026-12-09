@@ -65,7 +65,8 @@ export function createMap(host, { still }) {
     return g;
   };
 
-  const clock = gsap.timeline({ paused: false });
+  // Finished traffic tweens drop out of the clock, so it does not grow for as long as the page is open
+  const clock = gsap.timeline({ paused: false, autoRemoveChildren: true });
   const at = (tween) => clock.add(tween, clock.time());
 
   // Ambient traffic: cars wander the grid, turning at corners
@@ -130,14 +131,19 @@ export function createMap(host, { still }) {
       return;
     }
 
+    // Every highlighted car waits hidden at the start of its route, so none flashes at the map's corner
+    const startOf = (i) => legs[chain ? 0 : i].pts[0];
+    gsap.set(cars, { x: (i) => startOf(i)[0], y: (i) => startOf(i)[1], opacity: 0 });
     seatTl = gsap.timeline({ repeat: -1, repeatDelay: 0.6 });
+    seatTl.set(cars, { x: (i) => startOf(i)[0], y: (i) => startOf(i)[1], opacity: 0 }, 0);
     seatTl.from(pins, { scale: 0, transformOrigin: '50% 50%', duration: 0.5, ease: 'back.out(2)', stagger: 0.12 });
     let t = 0.5;
     legs.forEach((l, i) => {
       const c = chain ? cars[0] : cars[i];
       const start = chain ? t : 0.5 + i * 0.35;
       const dur = l.len / 260;
-      seatTl.set(c, { x: l.pts[0][0], y: l.pts[0][1], opacity: 1 }, start);
+      seatTl.set(c, { x: l.pts[0][0], y: l.pts[0][1] }, start);
+      if (!chain || i === 0) seatTl.to(c, { opacity: 1, duration: 0.3, ease: 'power1.out' }, start);
       seatTl.to(l.path, { strokeDashoffset: 0, duration: dur, ease: 'power2.inOut' }, start);
       seatTl.to(c, { duration: dur, ease: 'power2.inOut', motionPath: { path: toD(l.pts), autoRotate: true } }, start);
       t = start + dur + 0.5;

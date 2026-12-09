@@ -304,37 +304,6 @@ mm.add('(prefers-reduced-motion: no-preference) and (min-width: 60.01rem)', () =
     .to(car, { x: () => road.clientWidth - car.offsetWidth }, 0);
 });
 
-/* ---------- The energy loop: pinned and scrubbed on wide screens, simple on phones ---------- */
-const stages = $$('.loop__stages li');
-const cap = $('[data-flow-cap]');
-const CAPS = ['Energy out to the wheels', 'The motor becomes a generator', 'Energy back into the battery'];
-const setStage = i => { stages.forEach((li, n) => li.classList.toggle('is-on', n === i)); cap.textContent = CAPS[i]; };
-mm.add('(prefers-reduced-motion: no-preference) and (min-width: 60.01rem)', () => {
-  $('.loop__stages').classList.add('is-driven');
-  const pulses = $$('[data-pulse]');
-  gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: { trigger: '.loop', pin: '.loop__pin', start: 'top top', end: '+=220%', scrub: 0.6, onUpdate: self => setStage(Math.min(2, Math.floor(self.progress * 3))) }
-  })
-    .fromTo(pulses, { xPercent: -100 }, { xPercent: 340, duration: 1, stagger: 0.12 }, 0)
-    .to('[data-flow-level]', { scaleY: 0.6, duration: 1 }, 0)
-    .to('[data-flow-motor], [data-flow-wheel]', { rotation: 360, duration: 1 }, 0)
-    .to('[data-flow-motor], [data-flow-wheel]', { rotation: 540, duration: 1 }, 1)
-    .to(pulses, { opacity: 0.15, duration: 0.4 }, 1)
-    .set(pulses, { xPercent: 340 }, 2)
-    .to(pulses, { opacity: (i) => (i % 2 ? 0.5 : 1), duration: 0.1 }, 2)
-    .to(pulses, { xPercent: -100, duration: 1, stagger: 0.12 }, 2)
-    .to('[data-flow-level]', { scaleY: 0.68, duration: 1 }, 2)
-    .to('[data-flow-motor], [data-flow-wheel]', { rotation: 760, duration: 1 }, 2);
-  return () => $('.loop__stages').classList.remove('is-driven');
-});
-mm.add('(prefers-reduced-motion: no-preference) and (max-width: 60rem)', () => {
-  $('.loop__stages').classList.add('is-driven');
-  stages.forEach((li, i) => ScrollTrigger.create({ trigger: li, start: 'top 60%', end: 'bottom 40%', onToggle: self => self.isActive && setStage(i) }));
-  gsap.to('[data-flow-motor], [data-flow-wheel]', { rotation: 720, ease: 'none', scrollTrigger: { trigger: '.loop', start: 'top bottom', end: 'bottom top', scrub: true } });
-  return () => $('.loop__stages').classList.remove('is-driven');
-});
-
 addEventListener('load', () => ScrollTrigger.refresh());
 
 /* ---------- Forms: nothing is wired yet, so they say so and never pretend to send ---------- */

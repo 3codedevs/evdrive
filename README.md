@@ -22,7 +22,7 @@ Open `#ride`, `#drive` or `#teams` to land on a seat directly. These are the lin
 | `.hallmark/` | Design-check screenshots and the build log |
 
 ## Colour
-Bottle green (recycled glass) for the hero, the energy loop and the footer. Sea-glass green for the page. Charge lime only for what is live: the main button on green, the battery bars, the energy pulses.
+Bottle green (recycled glass) for the hero, the sideways trip and the footer. Sea-glass green for the page. Charge lime only for what is live: the main button on green, the battery bars, the highlighted cars on the map.
 
 ## Sections
 1. **Hero on a live city map**: an animated night map (drawn in code, `src/map.js`) fills the hero. Electric cars drive the streets and chargers pulse. Each seat plays its own scene on the map: a car coming to pick you up (Ride), a request and then a trip (Drive), or three cars arriving at one office (Teams). The seat switch in the nav (a sliding green pill) swaps the headline word by word, the buttons and the example app screen. There is a "Pause the map" button, and the map stops on its own once it is off screen.
@@ -31,11 +31,10 @@ Bottle green (recycled glass) for the hero, the energy loop and the footer. Sea-
 4. **Try the app before it ships**: the working app demo, live in a phone on the page, on the same seat as the rest of the page. Three links jump the phone to a moment (for drivers: a trip request, charging, earnings). On phones it is a picture of the app that opens the full-screen demo, so the page never traps your scrolling.
 5. **Photo**: the charging photograph opens from a frame as you scroll, then slowly zooms.
 6. **The meter**, two views. *One trip*: the kWh used, the petrol a typical car would burn and the CO2. *A driver's day*: the petrol bill against the charging bill in naira, and what is kept each day and month. Drivers land on the second view. The two prices can be typed over on the page; the defaults are public figures (see below).
-7. **Energy loop**: regenerative braking, pinned while you scroll on laptops. Energy flows out to the wheels, then back into the battery as the car slows.
-8. **Where an EV battery goes next**: on the road, a second life, taken apart. A line draws across as you scroll. These are general EV facts, not claims about EVDrive.
-9. **Questions about going electric**: six folded questions (range, traffic, air conditioning, charging time, rain and floods, worn-out batteries) with general answers, never EVDrive's own rules.
-10. **Three doors**: Ride (app links), Drive (application form), Teams (account form). The chosen seat is open.
-11. **Footer**: the EVDrive wordmark set huge, rising letter by letter, and a link to the app demo.
+7. **Where an EV battery goes next**: on the road, a second life, taken apart. A line draws across as you scroll. These are general EV facts, not claims about EVDrive.
+8. **Questions about going electric**: six folded questions (range, traffic, air conditioning, charging time, rain and floods, worn-out batteries) with general answers, never EVDrive's own rules.
+9. **Three doors**: Ride (app links), Drive (application form), Teams (account form). The chosen seat is open.
+10. **Footer**: the EVDrive wordmark set huge, rising letter by letter, and a link to the app demo.
 
 ### The prices behind the driver's day
 - **Petrol, ₦1,300 a litre by default.** NNPC's Lagos pump price went from about ₦1,130 in March 2026 ([Vanguard](https://www.vanguardngr.com/2026/03/nnpc-reduces-petrol-price-to-n1130-in-lagos-n1165-in-abuja/)) to ₦1,320 at the end of April and ₦1,355 in a later NNPC list ([Legit.ng](https://legit.ng/1734964-nnpc-reduces-petrol-price-by-n5-announces-rates.html)). It changes often, so the page says so and lets you type today's price.
