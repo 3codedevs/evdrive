@@ -20,17 +20,6 @@ const title = $('[data-hero-title]');
 
 /* ---------- The hero map ---------- */
 const map = createMap($('[data-map]'), { still: () => !moving() });
-/* Keep the map's meeting point in the gap between the hero text and the app card */
-const alignMap = () => {
-  if (innerWidth <= 960) return;
-  const host = $('[data-map]').getBoundingClientRect();
-  const card = $('.screen__card').getBoundingClientRect();
-  const textRight = Math.max(...$$('.hero__copy > *').map((e) => e.getBoundingClientRect().right));
-  map.align((textRight + card.left) / 2 - host.left);
-};
-addEventListener('resize', alignMap);
-document.fonts?.ready.then(alignMap);
-addEventListener('load', alignMap);
 const mapToggle = $('[data-map-toggle]');
 let mapHeld = false, heroSeen = true;
 const syncMap = () => {
@@ -84,7 +73,6 @@ function fill(seat) {
   paintBattery(rideProgress);
 
   map.show(seat);
-  alignMap();
   setTry(seat);
   setMode(seat === 'drive' ? 'day' : 'trip', false);
   document.body.dataset.seat = seat;

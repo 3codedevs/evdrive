@@ -92,8 +92,7 @@ export const STEPS = {
 export const MAP = {
   ride: { label: 'You', trips: [[[16, 4], [12, 4], [12, 9]]] },
   drive: { labels: ['Pickup', 'Drop-off'], trips: [[[13, 12], [12, 12], [12, 7]], [[12, 7], [12, 4], [15, 4]]], chain: true },
-  // Three cars reach the office from the top, the left and below, all in the open strip, never under the app card
-  teams: { label: 'Office', trips: [[[9, 4], [12, 4], [12, 8]], [[9, 10], [10, 10], [10, 8], [12, 8]], [[12, 13], [12, 8]]] }
+  teams: { label: 'Office', trips: [[[17, 4], [12, 4], [12, 8]], [[14, 12], [12, 12], [12, 8]], [[9, 11], [11, 11], [11, 8], [12, 8]]] }
 };
 
 /* The live app demo on the page: three moments to jump to for each seat (demo.html routes) */
