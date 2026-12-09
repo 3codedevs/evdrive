@@ -29,7 +29,8 @@ const lengthOf = (pts) => pts.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] -
 export function createMap(host, { still }) {
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'xMidYMid slice', class: 'map', 'aria-hidden': 'true' });
   host.prepend(svg);
-  const world = el('g', { transform: `rotate(-9 ${W / 2} ${H / 2}) translate(-180 20)` }, svg);
+  let shiftX = -180;
+  const world = el('g', { transform: `rotate(-9 ${W / 2} ${H / 2}) translate(${shiftX} 20)` }, svg);
 
   // Blocks: buildings and the odd park, one per cell
   const blocks = el('g', { class: 'map__blocks' }, world);
@@ -101,25 +102,35 @@ export function createMap(host, { still }) {
     trails.replaceChildren();
     $$hl.forEach((c) => c.remove());
     $$hl = [];
-    const { label, trips, chain } = MAP[seat];
+    const { label, labels, trips, chain } = MAP[seat];
 
     // Pins at every destination
     const ends = [...new Set(trips.map((t) => t.at(-1).join(',')))].map((k) => k.split(',').map(Number));
-    const pins = ends.map(([ix, iy]) => {
+    const pins = ends.map(([ix, iy], k) => {
       const [x, y] = node(ix, iy);
       const g = el('g', { class: 'map__pin', transform: `translate(${x} ${y})` }, overlay);
       el('circle', { r: 28, class: 'map__pin-ring' }, g);
       el('circle', { r: 11, class: 'map__pin-dot' }, g);
       const t = el('text', { x: 0, y: -40, class: 'map__pin-label', transform: 'rotate(9)' }, g);
-      t.textContent = label;
+      t.textContent = labels ? labels[k] : label;
       return g;
     });
 
+    // When several cars meet at one place, each parks just short of the pin instead of on it.
+    // A car arriving from above stops further out, so it clears the label.
+    const park = (pts) => {
+      if (chain || trips.length < 2) return pts;
+      const [ax, ay] = pts.at(-2), [bx, by] = pts.at(-1);
+      const seg = Math.hypot(bx - ax, by - ay), back = by > ay + 1 ? 92 : 44;
+      const t = Math.max(0, (seg - back) / seg);
+      return [...pts.slice(0, -1), [ax + (bx - ax) * t, ay + (by - ay) * t]];
+    };
     const legs = trips.map((trip) => {
       const pts = trip.map(([ix, iy]) => node(ix, iy));
       const len = lengthOf(pts);
       const path = el('path', { d: toD(pts), class: 'map__route', 'stroke-dasharray': len, 'stroke-dashoffset': len }, trails);
-      return { pts, len, path };
+      const drive = park(pts);
+      return { pts, len, path, drive, driveLen: lengthOf(drive) };
     });
 
     const cars = chain ? [car('map__car map__car--hl')] : legs.map(() => car('map__car map__car--hl'));
@@ -127,7 +138,7 @@ export function createMap(host, { still }) {
 
     if (still()) {
       legs.forEach((l) => l.path.setAttribute('stroke-dashoffset', 0));
-      cars.forEach((c, i) => { const last = legs[chain ? legs.length - 1 : i].pts.at(-1); gsap.set(c, { x: last[0], y: last[1] }); });
+      cars.forEach((c, i) => { const last = legs[chain ? legs.length - 1 : i].drive.at(-1); gsap.set(c, { x: last[0], y: last[1] }); });
       return;
     }
 
@@ -145,7 +156,7 @@ export function createMap(host, { still }) {
       seatTl.set(c, { x: l.pts[0][0], y: l.pts[0][1] }, start);
       if (!chain || i === 0) seatTl.to(c, { opacity: 1, duration: 0.3, ease: 'power1.out' }, start);
       seatTl.to(l.path, { strokeDashoffset: 0, duration: dur, ease: 'power2.inOut' }, start);
-      seatTl.to(c, { duration: dur, ease: 'power2.inOut', motionPath: { path: toD(l.pts), autoRotate: true } }, start);
+      seatTl.to(c, { duration: dur * (l.driveLen / l.len), ease: 'power2.inOut', motionPath: { path: toD(l.drive), autoRotate: true } }, start);
       t = start + dur + 0.5;
     });
     seatTl.to(pins.map((p) => p.querySelector('.map__pin-ring')), { scale: 1.5, opacity: 0, transformOrigin: '50% 50%', duration: 0.7, ease: 'power2.out' }, '>');
@@ -157,8 +168,23 @@ export function createMap(host, { still }) {
   }
   let $$hl = [];
 
+  /* Line the scenes' meeting column (12) up with a point on screen, in px from the map's left edge,
+     so the pins sit in the gap between the headline and the app card at any window width */
+  function align(px) {
+    const r = svg.getBoundingClientRect();
+    if (!r.width) return;
+    const s = Math.max(r.width / W, r.height / H);
+    const vb = (px - (r.width - W * s) / 2) / s;
+    const a = 9 * Math.PI / 180, rowY = Y0 + 8 * DY + 20, colX = X0 + 12 * DX;
+    // world x after rotate(-9) about the centre: cx + (x - cx)cos + (y - cy)sin
+    const tx = (vb - W / 2 - (rowY - H / 2) * Math.sin(a)) / Math.cos(a) + W / 2 - colX;
+    shiftX = Math.round(Math.max(-420, Math.min(60, tx)));
+    world.setAttribute('transform', `rotate(-9 ${W / 2} ${H / 2}) translate(${shiftX} 20)`);
+  }
+
   return {
     show,
+    align,
     pause: () => clock.pause(),
     play: () => clock.play(),
     get paused() { return clock.paused(); }
