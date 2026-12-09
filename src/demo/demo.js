@@ -5,7 +5,7 @@
 import { gsap } from 'gsap';
 import { createPhoneMap, routeL, blocks } from './phonemap.js';
 import {
-  PICKUP, PLACES, place, CLASSES, DRIVER, PAYMENT, KM_PER_BLOCK, KWH_PER_KM, LITRES_PER_KM, PACK_KWH,
+  PICKUP, PLACES, place, CLASSES, DRIVER, PAYMENT, KM_PER_BLOCK, KWH_PER_KM, LITRES_PER_KM, PACK_KWH, CHARGE_RATE,
   fare, minutes, rangeKm, naira, SHIFT, TEAM
 } from './data.js';
 
@@ -15,6 +15,10 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const km1 = (n) => n.toFixed(1).replace(/\.0$/, '');
+
+/* Inside the landing page, the demo shows only the phone (demo.html?embed) */
+const EMBED = new URLSearchParams(location.search).has('embed');
+document.documentElement.classList.toggle('is-embed', EMBED);
 
 const phone = $('[data-phone]');
 const sheet = $('[data-sheet]');
@@ -68,7 +72,8 @@ const shift = () => {
   const used = (pKm + tKm) * KWH_PER_KM / PACK_KWH * 100;
   return { toP, tripN, pKm, tKm, pMin: minutes(pKm), tMin: minutes(tKm), earn: Math.round(fare(tKm) * SHIFT.share / 10) * 10, after: Math.max(1, Math.round(battery() - used)) };
 };
-const toCharger = () => { const n = routeL(SHIFT.start, SHIFT.charger.node); return { nodes: n, km: blocks(n) * KM_PER_BLOCK }; };
+const chargeFrom = () => (S.screen === 'earned' || (S.screen === 'charge' && S.prev === 'earned') ? SHIFT.dropoff.node : SHIFT.start);
+const toCharger = () => { const n = routeL(chargeFrom(), SHIFT.charger.node); return { nodes: n, km: blocks(n) * KM_PER_BLOCK }; };
 const teamTrip = (b) => { const d = place(b.dest); const nodes = routeL(TEAM.office.node, d.node); const km = blocks(nodes) * KM_PER_BLOCK; return { d, nodes, km, price: fare(km) }; };
 const person = (id) => S.team.people.find((p) => p.id === id);
 const initials = (name) => name.split(/\s+/).map((w) => w[0]).join('').replace(/\W/g, '').slice(0, 2);
@@ -338,7 +343,6 @@ const SCREENS = {
           </dl>
           <button class="btn btn--block" type="button" data-go="online">Go online</button>`;
       },
-      wire: wireCharger
     },
     {
       id: 'online', name: 'Waiting for a trip',
@@ -477,8 +481,59 @@ const SCREENS = {
           <p class="sheet__meta">Today: ${S.today.trips} trips, ${naira(S.today.earned)}.</p>
           ${b < 25 ? chargerCard() : ''}
           <div class="actions"><button class="btn btn--quiet" type="button" data-go="offline">Go offline</button><button class="btn" type="button" data-go="online">Keep driving</button></div>`;
+      }
+    },
+    {
+      id: 'charge', name: 'Charging',
+      frame: () => [chargeFrom(), SHIFT.charger.node, [2, 6]],
+      enter() {
+        const from = chargeFrom(), nodes = toCharger().nodes;
+        const start = battery(), target = start < 80 ? 80 : 100;
+        S.charge = { start, now: start, target };
+        map.pin(SHIFT.charger.node, 'Charger', 'charger');
+        const trail = ahead(map.route(nodes, { kind: 'go' }));
+        const car = map.car(from, 0);
+        map.drive(car, nodes, 4, trail).eventCallback('onComplete', () => {
+          S.sub = 'charging'; repaint();
+          map.pulse(SHIFT.charger.node);
+          say(`Charging from ${start}%.`);
+          const o = { v: start };
+          timers.push(gsap.to(o, {
+            v: target, duration: 9, ease: still() ? 'steps(9)' : 'sine.out',
+            onUpdate: () => { S.charge.now = o.v; paintCharge(); },
+            onComplete: () => { S.batteryNow = target; S.sub = 'full'; repaint(); say(`Charged to ${target}%.`); }
+          }));
+        });
       },
-      wire: wireCharger
+      html() {
+        const c = S.charge || { start: battery(), now: battery(), target: 80 }, sub = S.sub;
+        const head = sub === 'full' ? `<p class="status">${ICON.check} Charged to ${c.target}%</p>`
+          : sub === 'charging' ? '<p class="status status--on">Charging</p>'
+          : '<p class="status">Driving to the charger</p>';
+        return `
+          ${head}
+          <h2 class="sheet__title" tabindex="-1" data-focus>${SHIFT.charger.name}, ${SHIFT.charger.street}</h2>
+          <div class="charge">
+            <p class="charge__top"><span class="charge__pct" data-c-pct>${Math.round(c.now)}%</span><span class="row__sub">about <span data-c-range>${rangeKm(c.now)}</span> km of range</span></p>
+            ${meter(c.now / 100, 'data-c-meter', 'meter--charge')}
+          </div>
+          <dl class="facts facts--3">
+            <div><dt>Energy added</dt><dd data-c-kwh>${chargeAdded(c).toFixed(1)} kWh</dd></div>
+            <div><dt>Cost so far</dt><dd data-c-cost>${naira(Math.round(chargeAdded(c) * CHARGE_RATE / 10) * 10)}</dd></div>
+            <div><dt>Time left</dt><dd data-c-left>${chargeLeft(c)} min</dd></div>
+          </dl>
+          <p class="sheet__meta">${sub === 'full' ? 'Fast charging slows down past 80%, so most drivers stop here and get back on the road.' : `A ${SHIFT.charger.kw} kW charger, ${SHIFT.charger.free} of ${SHIFT.charger.total} free. Example price: ${naira(CHARGE_RATE)} a kWh.`}</p>
+          ${sub === 'full' ? '<div class="actions"><button class="btn btn--quiet" type="button" data-go="offline">Done</button><button class="btn" type="button" data-go="online">Go online</button></div>'
+            : sub === 'charging' ? '<button class="btn btn--quiet btn--block" type="button" data-stop>Stop charging</button>' : ''}`;
+      },
+      wire(root) {
+        $('[data-stop]', root)?.addEventListener('click', () => {
+          const n = Math.round(S.charge.now);
+          S.batteryNow = n;
+          toast(`Stopped at ${n}%.`);
+          show('drive', 'offline');
+        });
+      }
     }
   ],
 
@@ -623,19 +678,23 @@ function chargerCard() {
   return `
     <div class="warn">
       <p><b>Charge soon.</b> About ${rangeKm(battery())} km left, enough for a few short trips.</p>
-      <button class="row" type="button" data-charger>
+      <button class="row" type="button" data-charger data-go="charge">
         <span class="row__icon row__icon--charge">${ICON.bolt}</span>
         <span class="row__text"><span class="row__main">${SHIFT.charger.name}, ${SHIFT.charger.street}</span><span class="row__sub">${km1(c.km)} km away, ${SHIFT.charger.free} of ${SHIFT.charger.total} free</span></span>
-        <span class="row__end link-ish">Route</span>
+        <span class="row__end link-ish">Charge</span>
       </button>
     </div>`;
 }
-function wireCharger(root) {
-  $('[data-charger]', root)?.addEventListener('click', () => {
-    const from = S.screen === 'earned' ? SHIFT.dropoff.node : SHIFT.start;
-    map.route(routeL(from, SHIFT.charger.node), { kind: 'go', draw: true });
-    toast('The route to the charger is on the map.');
-  });
+const chargeAdded = (c) => Math.max(0, (c.now - c.start) / 100 * PACK_KWH);
+const chargeLeft = (c) => Math.max(0, Math.round((c.target - c.now) / 100 * PACK_KWH / SHIFT.charger.kw * 60));
+function paintCharge() {
+  const c = S.charge;
+  setText('[data-c-pct]', `${Math.round(c.now)}%`);
+  setText('[data-c-range]', String(rangeKm(c.now)));
+  setLevel('[data-c-meter]', c.now / 100);
+  setText('[data-c-kwh]', `${chargeAdded(c).toFixed(1)} kWh`);
+  setText('[data-c-cost]', naira(Math.round(chargeAdded(c) * CHARGE_RATE / 10) * 10));
+  setText('[data-c-left]', `${chargeLeft(c)} min`);
 }
 function loadTeam() {
   later(0.9, () => {
@@ -667,6 +726,7 @@ function show(seat, id, { auto = false } = {}) {
   map.clear();
   if (current && SCREENS[seat] !== SCREENS[S.seat]) { toastT?.kill(); toastEl.classList.remove('is-on'); }
   current = sc;
+  S.prev = S.screen;
   S.seat = list === SCREENS[seat] ? seat : 'ride';
   S.screen = sc.id;
   S.sub = null;
@@ -736,7 +796,7 @@ const fromHash = () => {
   const [seat, id] = location.hash.slice(1).split('/');
   return [SCREENS[seat] ? seat : 'ride', id];
 };
-addEventListener('hashchange', () => { const [seat, id] = fromHash(); show(seat, id); });
+addEventListener('hashchange', () => { const [seat, id] = fromHash(); show(seat, id, { auto: EMBED }); });
 reduce.addEventListener('change', () => show(S.seat, S.screen));
 const [seat0, id0] = fromHash();
 show(seat0, id0, { auto: true });

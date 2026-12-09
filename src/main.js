@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { HERO, SCREEN, SEATS, STEPS } from './content.js';
+import { HERO, METER, SCREEN, SEATS, STEPS, TRY } from './content.js';
 import { createMap } from './map.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -73,6 +73,8 @@ function fill(seat) {
   paintBattery(rideProgress);
 
   map.show(seat);
+  setTry(seat);
+  setMode(seat === 'drive' ? 'day' : 'trip', false);
   document.body.dataset.seat = seat;
   $$('[data-seat-link]').forEach(a => {
     if (a.dataset.seatLink === seat) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -119,29 +121,108 @@ $$('[data-seat-link]').forEach(a => a.addEventListener('click', e => {
   if (a.closest('.foot')) window.scrollTo({ top: 0, behavior: moving() ? 'smooth' : 'auto' });
 }));
 addEventListener('hashchange', () => { const s = seatFromHash(); if (s) go(s); });
-go(seatFromHash() || 'ride', { first: true });
-if (seatFromHash()) window.scrollTo(0, 0);
-syncMap();
 
-/* ---------- The trip meter ---------- */
+/* ---------- The meter: one trip in energy, or a driver's day in naira ---------- */
 const KWH_PER_KM = 0.17, LITRES_PER_KM = 0.08, CO2_PER_LITRE = 2.3;
 const km = $('[data-km]'), kmOut = $('[data-km-out]');
-const shown = { kwh: 0, litres: 0, co2: 0 };
-const paint = () => {
-  $('[data-fig="kwh"]').textContent = shown.kwh.toFixed(1);
-  $('[data-fig="litres"]').textContent = shown.litres.toFixed(2);
-  $('[data-fig="co2"]').textContent = shown.co2.toFixed(1);
+const prices = { petrol: METER.petrol, electricity: METER.electricity };
+const kept = { trip: METER.trip.value, day: METER.day.value };
+let mode = 'trip';
+const shown = { a: 0, b: 0, c: 0 };
+const naira = (n) => `₦${(Math.round(n / 10) * 10).toLocaleString('en-NG')}`;
+const FORMAT = {
+  trip: { a: (v) => v.toFixed(1), b: (v) => v.toFixed(2), c: (v) => v.toFixed(1) },
+  day: { a: naira, b: naira, c: naira }
 };
-const targetFor = d => { const litres = d * LITRES_PER_KM; return { kwh: d * KWH_PER_KM, litres, co2: litres * CO2_PER_LITRE }; };
+const UNITS = { trip: ['\u00a0kWh', '\u00a0litres', '\u00a0kg'], day: ['', '', ''] };
+const DESCS = {
+  trip: ['from the car’s battery', 'of petrol a typical car would burn', 'of CO₂ that would leave its exhaust'],
+  day: ['on petrol for the day, in a typical car', 'on electricity for the same kilometres', '']
+};
+const targetFor = (d) => {
+  const litres = d * LITRES_PER_KM, kwh = d * KWH_PER_KM;
+  if (mode === 'trip') return { a: kwh, b: litres, c: litres * CO2_PER_LITRE };
+  const petrol = litres * prices.petrol, power = kwh * prices.electricity;
+  return { a: petrol, b: power, c: Math.max(0, petrol - power) };
+};
+const paint = () => {
+  ['a', 'b', 'c'].forEach((k) => { $(`[data-fig="${k}"]`).textContent = FORMAT[mode][k](shown[k]); });
+  if (mode === 'day') $('[data-desc="c"]').textContent = `kept, every day. About ${naira(shown.c * METER.workDays)} a month.`;
+};
 function measure(animate) {
   const d = Number(km.value);
-  kmOut.textContent = `${d} km`;
+  kmOut.textContent = `${d} km`;
   km.style.setProperty('--fill', `${((d - km.min) / (km.max - km.min)) * 100}%`);
   if (!animate || !moving()) { Object.assign(shown, targetFor(d)); paint(); return; }
   gsap.to(shown, { ...targetFor(d), duration: 0.45, ease: 'power2.out', overwrite: true, onUpdate: paint });
 }
+/* A heading that changes its words: re-split it so the new words can rise in */
+const setWords = (el, text, animate) => {
+  if (el.querySelector('.w')) {
+    const w = splitWords(el, text.split(' '));
+    if (animate && moving()) gsap.from(w, { yPercent: 110, duration: 0.55, ease: 'power3.out', stagger: 0.04 });
+  } else { el.textContent = text; el.removeAttribute('aria-label'); }
+};
+function setMode(next, animate = true) {
+  kept[mode] = Number(km.value);
+  mode = next;
+  const cfg = METER[next];
+  km.min = cfg.min; km.max = cfg.max; km.step = cfg.step; km.value = kept[next];
+  $('[data-km-label]').textContent = cfg.label;
+  setWords($('[data-trip-title]'), cfg.title, animate);
+  $('[data-trip-line]').textContent = cfg.line;
+  ['a', 'b', 'c'].forEach((k, i) => {
+    $(`[data-unit="${k}"]`).textContent = UNITS[next][i];
+    if (DESCS[next][i]) $(`[data-desc="${k}"]`).textContent = DESCS[next][i];
+  });
+  $$('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === next)));
+  $$('[data-note]').forEach((n) => { n.hidden = n.dataset.note !== next; });
+  Object.assign(shown, { a: 0, b: 0, c: 0 });
+  measure(animate);
+}
 km.addEventListener('input', () => measure(true));
-measure(false);
+$$('[data-mode]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.mode !== mode) setMode(b.dataset.mode, true); }));
+$$('[data-price]').forEach((input) => input.addEventListener('input', () => {
+  const v = Number(input.value);
+  if (Number.isFinite(v) && v > 0) { prices[input.dataset.price] = v; measure(true); }
+}));
+
+/* ---------- The app, working: the demo phone follows the seat ---------- */
+const frame = $('[data-try-frame]');
+const frameShown = () => frame && getComputedStyle(frame).display !== 'none';
+const POSTER_ALT = {
+  ride: 'The EVDrive app demo: choosing between EV Go, EV Comfort and EV XL on a map at night',
+  drive: 'The EVDrive app demo: a new trip request with a 15-second countdown',
+  teams: 'The EVDrive app demo: a team account with this month’s spending and its people'
+};
+function routeFrame(route) {
+  try {
+    const w = frame.contentWindow;
+    if (w && w.location.pathname.endsWith('/demo.html')) { w.location.hash = route; return; }
+  } catch (e) { /* not loaded yet: fall through */ }
+  frame.src = `/demo.html?embed#${route}`;
+}
+function setTry(next) {
+  const list = TRY[next];
+  $('[data-try-jumps]').innerHTML = list.map(([label, route]) => `<li><a href="/demo.html#${route}" data-route="${route}">${label}</a></li>`).join('');
+  $('[data-try-full]').href = `/demo.html#${next}`;
+  $('[data-try-poster]').href = `/demo.html#${list[0][1]}`;
+  const img = $('[data-try-img]');
+  img.src = `/img/demo-${next}.webp`;
+  img.alt = POSTER_ALT[next];
+  if (frame) routeFrame(next);
+}
+$('[data-try-jumps]').addEventListener('click', (e) => {
+  const a = e.target.closest('[data-route]');
+  if (!a || !frameShown()) return;
+  e.preventDefault();
+  routeFrame(a.dataset.route);
+});
+
+/* ---------- First render ---------- */
+go(seatFromHash() || 'ride', { first: true });
+if (seatFromHash()) window.scrollTo(0, 0);
+syncMap();
 
 /* ---------- Scroll motion: everything below runs only when motion is welcome ---------- */
 const mm = gsap.matchMedia();
@@ -178,7 +259,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   ScrollTrigger.create({
     trigger: '[data-figures]', start: 'top 80%', once: true,
     onEnter: () => {
-      Object.assign(shown, { kwh: 0, litres: 0, co2: 0 });
+      Object.assign(shown, { a: 0, b: 0, c: 0 });
       gsap.to(shown, { ...targetFor(Number(km.value)), duration: 1.3, ease: 'power2.out', onUpdate: paint });
       gsap.from('.figures > div', { opacity: 0, y: 20, duration: 0.6, ease: 'power3.out', stagger: 0.1 });
     }

@@ -75,8 +75,14 @@ const URL = 'http://127.0.0.1:5190/demo.html';
   log.push(['earned', await title(d), await d.$eval('.sheet .sheet__meta', (e) => e.textContent)]);
   await d.screenshot({ path: `${out}/demo-drive-earned.png` });
   await click(d, '[data-toggle="lowBattery"]'); await wait(900);
-  await click(d, '[data-charger]'); await wait(1200);
   await d.screenshot({ path: `${out}/demo-drive-lowbattery.png` });
+  await click(d, '[data-charger]'); await wait(4600);
+  await wait(3500);
+  log.push(['charging', await d.$eval('[data-c-pct]', (e) => e.textContent), await d.$eval('[data-c-left]', (e) => e.textContent)]);
+  await d.screenshot({ path: `${out}/demo-drive-charging.png` });
+  await wait(6500);
+  log.push(['charged', await d.$eval('.sheet .status', (e) => e.textContent.trim())]);
+  await d.screenshot({ path: `${out}/demo-drive-charged.png` });
   await click(d, '[data-toggle="lowBattery"]');
 
   /* Teams */
@@ -118,6 +124,14 @@ const URL = 'http://127.0.0.1:5190/demo.html';
   const s = await page({ width: 360, height: 640, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   await s.goto(URL + '#ride/choose', { waitUntil: 'networkidle0' }); await wait(1600);
   await s.screenshot({ path: `${out}/demo-s-choose.png` });
+
+  /* Clean phone images for the landing page posters (the demo's embed view) */
+  const poster = await page({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  for (const [seat, route] of [['ride', 'ride/choose'], ['drive', 'drive/request'], ['teams', 'teams/overview']]) {
+    await poster.goto(`http://127.0.0.1:5190/demo.html?embed#${route}`, { waitUntil: 'networkidle0' });
+    await wait(seat === 'teams' ? 1600 : 1500);
+    await poster.screenshot({ path: path.join(__dirname, '..', 'public', 'img', `demo-${seat}.png`) });
+  }
 
   log.forEach((l) => console.log(l.join(' | ')));
   console.log(errs.length ? 'ERRORS ' + errs.join(' || ') : 'no errors');

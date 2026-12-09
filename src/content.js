@@ -12,19 +12,19 @@ export const HERO = {
     words: ['Every', 'EVDrive', 'car', 'runs', 'on', 'a', 'battery.'],
     line: 'Book a ride and an electric car comes to you.',
     primary: ['Get the app', '#start'],
-    secondary: ['Measure a trip', '#trip']
+    secondary: ['Try the app', '#try']
   },
   drive: {
     words: ['Drive', 'for', 'EVDrive', 'in', 'an', 'electric', 'car.'],
     line: 'Apply online and we will contact you about next steps.',
     primary: ['Apply to drive', '#start'],
-    secondary: ['What happens after', '#steps']
+    secondary: ['Count your savings', '#trip']
   },
   teams: {
     words: ['Electric', 'rides', 'for', 'your', 'whole', 'team.'],
     line: 'Open a business account and book trips for your staff.',
     primary: ['Open a team account', '#start'],
-    secondary: ['Measure a trip', '#trip']
+    secondary: ['Try the app', '#try']
   }
 };
 
@@ -93,4 +93,30 @@ export const MAP = {
   ride: { label: 'You', trips: [[[16, 4], [12, 4], [12, 9]]] },
   drive: { label: 'Request', trips: [[[12, 12], [11, 12], [11, 7]], [[11, 7], [12, 7], [12, 4], [15, 4]]], chain: true },
   teams: { label: 'Office', trips: [[[17, 4], [12, 4], [12, 8]], [[14, 12], [12, 12], [12, 8]], [[9, 11], [11, 11], [11, 8], [12, 8]]] }
+};
+
+/* The live app demo on the page: three moments to jump to for each seat (demo.html routes) */
+export const TRY = {
+  ride: [['Choose a car', 'ride/choose'], ['Watch your car arrive', 'ride/matched'], ['Arrive and rate the trip', 'ride/done']],
+  drive: [['Take a trip request', 'drive/request'], ['Charge between trips', 'drive/charge'], ['See what you earned', 'drive/earned']],
+  teams: [['See the team account', 'teams/overview'], ['Book for a colleague', 'teams/book'], ['Watch the car come', 'teams/booked']]
+};
+
+/* The meter: one trip in energy, or a driver's day in naira.
+   Prices are public figures the visitor can change: NNPC Lagos pump prices went from about
+   ₦1,130 (March 2026) to over ₦1,350 a litre during 2026, and ₦225 a kWh is the grid's Band A rate (NERC, 2024). */
+export const METER = {
+  trip: {
+    title: 'Your trip, in kilowatt‑hours',
+    line: 'Slide to your usual distance and see what an electric car spends, and what a petrol one would have burned.',
+    label: 'Trip length', min: 1, max: 60, step: 1, value: 12
+  },
+  day: {
+    title: 'A driver’s day, in naira',
+    line: 'Slide to the kilometres you drive in a day and set the petrol bill against the charging bill.',
+    label: 'Kilometres a day', min: 40, max: 300, step: 10, value: 160
+  },
+  petrol: 1300,       // naira a litre, the default; the visitor can change it
+  electricity: 225,   // naira a kWh, the default; the visitor can change it
+  workDays: 26
 };

@@ -56,7 +56,7 @@
             <div class="screen__charge" aria-hidden="true"><span data-screen-charge style="--level: 0.78"></span></div>
             <span class="screen__action" data-screen-action>Share trip</span>
           </div>
-          <figcaption class="screen__cap">Example screen, before the app ships. <a href="/demo.html">Try the app demo</a></figcaption>
+          <figcaption class="screen__cap">Example screen, before the app ships. <a href="#try">Try the working app</a></figcaption>
         </figure>
       </div>
       <button class="map__toggle" type="button" data-map-toggle>Pause the map</button>
@@ -86,33 +86,64 @@
       </div>
     </section>
 
-    <!-- 4. A quiet moment: the photograph, full width -->
+    <!-- 4. The app, working: the live demo in a phone, with three moments to jump to for the chosen seat -->
+    <section class="try" id="try" aria-labelledby="try-title">
+      <div class="container try__grid">
+        <div class="try__text">
+          <h2 id="try-title" data-split>Try the app before it ships</h2>
+          <p class="try__line">This phone works. Tap through it, or jump to a moment below. Every name, place and price in it is an example.</p>
+          <ul class="try__jumps" data-try-jumps>
+            <li><a href="/demo.html#ride/choose" data-route="ride/choose">Choose a car</a></li>
+            <li><a href="/demo.html#ride/matched" data-route="ride/matched">Watch your car arrive</a></li>
+            <li><a href="/demo.html#ride/done" data-route="ride/done">Arrive and rate the trip</a></li>
+          </ul>
+          <a class="btn btn--quiet" href="/demo.html#ride" data-try-full>Open the full demo</a>
+        </div>
+        <div class="try__phone">
+          <iframe class="try__frame" title="EVDrive app demo" src="/demo.html?embed#ride/home" loading="lazy" data-try-frame></iframe>
+          <a class="try__poster" href="/demo.html#ride/choose" data-try-poster>
+            <img src="/img/demo-ride.webp" width="390" height="844" loading="lazy" alt="The EVDrive app demo: choosing between EV Go, EV Comfort and EV XL on a map at night" data-try-img>
+            <span class="try__open">Open the app demo</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. A quiet moment: the photograph, full width -->
     <figure class="still container" data-slot="charging" data-alt="An electric car charging at the kerb at dusk">
       <img src="/img/charge-1920.jpg" srcset="/img/charge-1280.jpg 1280w, /img/charge-1920.jpg 1920w" sizes="(min-width: 85rem) 1360px, 100vw" width="1920" height="1277" loading="lazy" alt="A charging cable plugged into a grey electric car at the kerb, city lights blurred behind" style="object-position: 62% 50%" data-photo>
       <figcaption class="still__cap" data-keep>Between trips, a plug instead of a pump.</figcaption>
     </figure>
 
-    <!-- 2. The trip meter: a real calculation, its assumptions printed under it -->
+    <!-- 6. The meter: one trip in energy, or a driver's day in naira. Real sums, assumptions and prices printed under it. -->
     <section class="trip" id="trip" aria-labelledby="trip-title">
       <div class="container trip__grid">
         <div class="trip__head">
-          <h2 id="trip-title" data-split>Your trip, in kilowatt&#8209;hours</h2>
-          <p>Slide to your usual distance and see what an electric car spends, and what a petrol one would have burned.</p>
+          <h2 id="trip-title" data-split data-trip-title>Your trip, in kilowatt&#8209;hours</h2>
+          <p data-trip-line>Slide to your usual distance and see what an electric car spends, and what a petrol one would have burned.</p>
+          <div class="modes" role="group" aria-label="What to measure">
+            <button type="button" data-mode="trip" aria-pressed="true">One trip</button>
+            <button type="button" data-mode="day" aria-pressed="false">A driver’s day</button>
+          </div>
           <div class="meter">
-            <label for="km">Trip length</label>
+            <label for="km" data-km-label>Trip length</label>
             <output for="km" class="meter__out num" data-km-out>12&nbsp;km</output>
             <input id="km" type="range" min="1" max="60" value="12" step="1" data-km>
           </div>
         </div>
         <dl class="figures" data-figures>
-          <div><dt><span class="num" data-fig="kwh">2.0</span>&nbsp;kWh</dt><dd>from the car’s battery</dd></div>
-          <div><dt><span class="num" data-fig="litres">0.96</span>&nbsp;litres</dt><dd>of petrol a typical car would burn</dd></div>
-          <div><dt><span class="num" data-fig="co2">2.2</span>&nbsp;kg</dt><dd>of CO₂ that would leave its exhaust</dd></div>
+          <div><dt><span class="num" data-fig="a">2.0</span><span data-unit="a">&nbsp;kWh</span></dt><dd data-desc="a">from the car’s battery</dd></div>
+          <div><dt><span class="num" data-fig="b">0.96</span><span data-unit="b">&nbsp;litres</span></dt><dd data-desc="b">of petrol a typical car would burn</dd></div>
+          <div><dt><span class="num" data-fig="c">2.2</span><span data-unit="c">&nbsp;kg</span></dt><dd data-desc="c">of CO₂ that would leave its exhaust</dd></div>
         </dl>
       </div>
-      <p class="container trip__note">Assumes a small electric car using 0.17&nbsp;kWh a kilometre, a petrol car using 8&nbsp;litres per 100&nbsp;km, and 2.3&nbsp;kg of CO₂ from each litre burned.</p>
+      <div class="container trip__note">
+        <p data-note="trip">Assumes a small electric car using 0.17&nbsp;kWh a kilometre, a petrol car using 8&nbsp;litres per 100&nbsp;km, and 2.3&nbsp;kg of CO₂ from each litre burned.</p>
+        <p data-note="day" hidden>Petrol at ₦<input class="price" type="number" inputmode="numeric" min="100" max="5000" step="5" value="1300" aria-label="Petrol price, naira a litre" data-price="petrol"> a litre, electricity at ₦<input class="price" type="number" inputmode="numeric" min="10" max="2000" step="1" value="225" aria-label="Electricity price, naira a kWh" data-price="electricity"> a kWh. Change them to today’s prices: Lagos pumps went from about ₦1,130 to over ₦1,350 a litre during 2026, and ₦225 is the grid’s Band A rate. Same cars as the trip view, 26 working days a month.</p>
+      </div>
     </section>
-    <!-- 3. Regenerative braking: the car recycles its own energy. Pinned and scrubbed on wide screens. -->
+
+    <!-- 7. Regenerative braking: the car recycles its own energy. Pinned and scrubbed on wide screens. -->
     <section class="loop dark" id="loop" aria-labelledby="loop-title">
       <div class="loop__pin">
         <div class="container loop__grid">
@@ -139,20 +170,56 @@
     </section>
 
 
-    <!-- 5. What happens to an EV battery after the car: general facts, not EVDrive claims -->
+    <!-- 8. What happens to an EV battery after the car: general facts, not EVDrive claims -->
     <section class="after" id="after" aria-labelledby="after-title">
       <div class="container">
         <h2 id="after-title" data-split>Where an EV battery goes next</h2>
-        <p class="after__intro">A car battery that can no longer do a full day of trips still has a long way to go.</p>
+        <p class="after__intro">A battery too tired for a full day of trips still has a long way to go.</p>
         <ol class="after__line">
-          <li><h3>On the road</h3><p>Years of charging and driving, carrying riders across the city.</p></li>
-          <li><h3>A second life</h3><p>Too tired for a car, still good for storing solar power in a building.</p></li>
+          <li><h3>On the road</h3><p>Years of trips across the city.</p></li>
+          <li><h3>A second life</h3><p>Too tired for a car, still fine for storing solar power.</p></li>
           <li><h3>Taken apart</h3><p>Lithium, nickel, cobalt and copper are recovered for new cells.</p></li>
         </ol>
       </div>
     </section>
 
-    <!-- 6. The close: three seats as three doors, the open one holds its action -->
+    <!-- 9. Questions people ask about electric cars: general answers, never EVDrive's own rules -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <div class="faq__head">
+          <h2 id="faq-title" data-split>Questions about going electric</h2>
+          <p>General answers, not EVDrive’s own rules.</p>
+        </div>
+        <div class="faq__list">
+          <details>
+            <summary>How far does it go on one charge?</summary>
+            <p>Most electric cars on sale today manage 250 to 500&nbsp;km on a full battery. A day of city trips is usually well under that, and the car tops up between shifts.</p>
+          </details>
+          <details>
+            <summary>Is it any good in traffic?</summary>
+            <p>It is at its best there. Standing still costs almost nothing because there is no engine idling, it pulls away at once, and it wins back energy every time it slows down.</p>
+          </details>
+          <details>
+            <summary>Does the air conditioning keep working?</summary>
+            <p>Yes, even when the car is stopped. It runs from the battery, not from an idling engine, so the cabin stays cool in a jam.</p>
+          </details>
+          <details>
+            <summary>How long does charging take?</summary>
+            <p>On a fast charger, roughly 30 to 60 minutes takes a battery from about 20% to 80%. Slower chargers take a few hours, which suits overnight.</p>
+          </details>
+          <details>
+            <summary>What about rain and flooded roads?</summary>
+            <p>The battery pack is sealed against water and dust. Even so, no car, electric or petrol, should drive through deep flood water.</p>
+          </details>
+          <details>
+            <summary>What happens to a worn-out battery?</summary>
+            <p>It moves on to a second life storing solar power, then it is taken apart for its metals. <a href="#after">See the battery’s road</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. The close: three seats as three doors, the open one holds its action -->
     <section class="start" id="start" aria-labelledby="start-title">
       <div class="container">
         <h2 id="start-title" class="start__title" data-split>Start from your seat</h2>
@@ -218,10 +285,11 @@
   <footer class="foot dark">
     <div class="container foot__in">
       <p class="foot__mark">EVDrive</p>
-      <nav class="foot__links" aria-label="Seats">
+      <nav class="foot__links" aria-label="Seats and the app demo">
         <a href="#ride" data-seat-link="ride">Ride</a>
         <a href="#drive" data-seat-link="drive">Drive</a>
         <a href="#teams" data-seat-link="teams">Teams</a>
+        <a href="/demo.html">App demo</a>
       </nav>
       <p class="foot__small">Photograph: <a href="https://commons.wikimedia.org/wiki/File:Close-up_of_an_electric_car_charging._Traffic_lights_in_a_blurry_background.jpg">Ivan Radic</a>, CC BY 2.0, Wikimedia Commons</p>
       <p class="foot__small">© 2026 EVDrive</p>

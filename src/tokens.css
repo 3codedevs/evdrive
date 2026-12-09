@@ -28,6 +28,6 @@
   --font-body: "Onest", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-display);
 
-  --radius-card: 14px; --radius-inner: 8px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: 0 1px 2px oklch(20% 0.02 248 / 0.08); --shadow-float: 0 24px 48px oklch(10% 0.03 168 / 0.45); --color-scrim: oklch(15% 0.03 168 / 0.7);
+  --radius-card: 14px; --radius-inner: 8px; --radius-pill: 999px; --radius-device: 40px; --rule-hair: 1px; --shadow-card: 0 1px 2px oklch(20% 0.02 248 / 0.08); --shadow-float: 0 24px 48px oklch(10% 0.03 168 / 0.45); --color-scrim: oklch(15% 0.03 168 / 0.7);
   --tracking-display: -0.01em;
 }

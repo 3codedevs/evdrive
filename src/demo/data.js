@@ -30,6 +30,9 @@ export const KWH_PER_KM = 0.17;     // a typical electric car
 export const LITRES_PER_KM = 0.08;  // a typical petrol car
 export const PACK_KWH = 50;         // an example battery size
 
+// Charging price: Nigeria's Band A grid rate per kWh, as an example. A charging hub sets its own price.
+export const CHARGE_RATE = 225;
+
 export const fare = (km, factor = 1) => Math.round((500 + 300 * km) * factor / 50) * 50;
 export const minutes = (km) => Math.max(3, Math.round(km * 2.4));
 export const rangeKm = (pct) => Math.round((pct / 100) * PACK_KWH / KWH_PER_KM);
@@ -45,7 +48,7 @@ export const SHIFT = {
   pickup: { name: 'Old Market', street: 'Cloth Lane', node: [2, 3] },
   dropoff: { name: 'Glassworks Hub', street: 'Harbour Road', node: [5, 1] },
   share: 0.8, // the driver's share of the fare
-  charger: { name: 'Charging point', street: 'Pier Street', node: [3, 5], free: 4, total: 6 }
+  charger: { name: 'Charging point', street: 'Pier Street', node: [3, 5], free: 4, total: 6, kw: 30 }
 };
 
 /* The team account */
