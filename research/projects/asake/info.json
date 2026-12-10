@@ -1,0 +1,43 @@
+{
+  "title": "Asake — M$NEY (fan concept)",
+  "height": 16788,
+  "libs": {
+    "gsap": false,
+    "ScrollTrigger": false,
+    "lenis": true,
+    "three": false,
+    "locomotive": false
+  },
+  "canvas": 3,
+  "video": 1,
+  "img": 25,
+  "fonts": [
+    "\"JetBrains Mono\"",
+    "\"Inter Tight Variable\"",
+    "Cinzel",
+    "\"Mrs Saint Delafield\""
+  ],
+  "anim": [
+    "eraIn",
+    "panelIn"
+  ],
+  "res": [
+    "index-xAVs36QZ.js",
+    "inter-tight-latin-wght-normal-DX-nOvPD.woff2",
+    "jetbrains-mono-latin-400-normal-V6pRDFza.woff2",
+    "cinzel-latin-400-normal-DnUIPmzd.woff2",
+    "mrs-saint-delafield-latin-400-normal-DistX2Vi.woff2",
+    "live.mp4",
+    "live.mp4"
+  ],
+  "headings": [
+    "FROM THE STREETS OF LAGOS TO THE BIGGEST STAGES.",
+    "FIVE ERAS. ONE ORBIT.",
+    "DISCOGRAPHY",
+    "LUNGU BOY",
+    "FROM STONE TO FLESH, AND BACK TO LEGEND."
+  ],
+  "links": [
+    "https://open.spotify.com/search/Asake%20Lungu%20Boy"
+  ]
+}

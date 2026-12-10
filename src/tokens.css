@@ -4,7 +4,7 @@
   --text-display-s: clamp(2.25rem, 3.4vw + 0.75rem, 3.75rem); --text-display: clamp(2.75rem, 4.4vw + 1rem, 5.25rem);
   --text-section: clamp(2.25rem, 2.6vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
   --text-figure: clamp(3.5rem, 6vw + 1rem, 7rem); --text-wordmark-xl: clamp(3rem, 22vw, 19rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out: cubic-bezier(0.22, 0.75, 0.2, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
   --color-error: oklch(48% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1360px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px; --nav-h: 72px;
@@ -24,10 +24,11 @@
   /* The accent on light paper: a deep leaf green for numerals and focus */
   --color-accent: oklch(44% 0.12 152); --color-accent-ink: var(--color-paper); --color-focus: oklch(42% 0.15 150);
 
-  --font-display: "Tektur", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --font-outlier: var(--font-display);
+  --font-display: "Albert Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Albert Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Fragment Mono", ui-monospace, monospace; /* readouts: the chapter counter, numbers on instruments, small captions */
+  --font-outlier: "Doto", ui-monospace, monospace; /* dot matrix, like a charger screen: the wordmark, the band, step numbers */
 
-  --radius-card: 14px; --radius-inner: 8px; --radius-pill: 999px; --radius-device: 40px; --rule-hair: 1px; --shadow-card: 0 1px 2px oklch(20% 0.02 248 / 0.08); --shadow-float: 0 24px 48px oklch(10% 0.03 168 / 0.45); --color-scrim: oklch(15% 0.03 168 / 0.7);
-  --tracking-display: -0.01em;
+  --radius-card: 14px; --radius-inner: 8px; --radius-pill: 999px; --radius-device: 40px; --rule-hair: 1px; --shadow-card: 0 1px 2px oklch(20% 0.02 248 / 0.08); --shadow-float: 0 24px 48px oklch(10% 0.03 168 / 0.45); --color-scrim: oklch(15% 0.03 168 / 0.7); --shadow-soft: 0 12px 32px oklch(15% 0.03 168 / 0.14);
+  --tracking-display: -0.045em;
 }

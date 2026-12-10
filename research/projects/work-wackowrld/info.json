@@ -1,0 +1,31 @@
+{
+  "title": "Wackowrld, Mustakheem Amoo",
+  "height": 1828,
+  "libs": {
+    "gsap": false,
+    "ScrollTrigger": false,
+    "lenis": false,
+    "three": false,
+    "locomotive": false
+  },
+  "canvas": 0,
+  "video": 0,
+  "img": 1,
+  "fonts": [
+    "\"Inter Tight Variable\""
+  ],
+  "anim": [
+    "pill-in"
+  ],
+  "res": [
+    "index-DmMjTNIi.js",
+    "inter-tight-latin-wght-normal-DX-nOvPD.woff2"
+  ],
+  "headings": [
+    "Wackowrld",
+    "Let's build something."
+  ],
+  "links": [
+    "https://wackowrld.shop/"
+  ]
+}

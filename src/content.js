@@ -96,11 +96,29 @@ export const MAP = {
   teams: { from: 'Office', labels: ['Airport', 'Client', 'Home'], trips: [[[12, 8], [12, 4], [15, 4]], [[12, 8], [10, 8], [10, 10]], [[12, 8], [12, 12], [11, 12]]] }
 };
 
-/* The live app demo on the page: three moments to jump to for each seat (demo.html routes) */
+/* The live app demo on the page: the moments called out around the phone, [title, line, demo route] */
 export const TRY = {
-  ride: [['Choose a car', 'ride/choose'], ['Watch your car arrive', 'ride/matched'], ['Arrive and rate the trip', 'ride/done']],
-  drive: [['Take a trip request', 'drive/request'], ['Charge between trips', 'drive/charge'], ['See what you earned', 'drive/earned']],
-  teams: [['See the team account', 'teams/overview'], ['Book for a colleague', 'teams/book'], ['Watch the car come', 'teams/booked']]
+  ride: [
+    ['Where to?', 'Type a place, see it on the map.', 'ride/search'],
+    ['Choose a car', 'Three electric cars, priced before you book.', 'ride/choose'],
+    ['Your car is coming', 'Watch it drive to you, battery and plate shown.', 'ride/matched'],
+    ['On the trip', 'The route shrinks as you go.', 'ride/ontrip'],
+    ['Arrive', 'The fare, the energy used, a rating.', 'ride/done'],
+    ['Saved places', 'Home and work, one tap away.', 'ride/home']
+  ],
+  drive: [
+    ['Before you start', 'Battery and range, before you go online.', 'drive/offline'],
+    ['A trip request', 'Fifteen seconds to take it.', 'drive/request'],
+    ['To the pickup', 'The road to your rider, minute by minute.', 'drive/pickup'],
+    ['On the trip', 'Drop off and end the trip.', 'drive/trip'],
+    ['What you made', 'Earnings, and what is left in the battery.', 'drive/earned'],
+    ['Charge', 'Back to 80% between trips.', 'drive/charge']
+  ],
+  teams: [
+    ['The team', 'Spend against budget, everyone’s rides.', 'teams/overview'],
+    ['Book for someone', 'A colleague, a guest, the late shift.', 'teams/book'],
+    ['The car comes', 'Straight to the office.', 'teams/booked']
+  ]
 };
 
 /* The meter: one trip in energy, or a driver's day in naira.

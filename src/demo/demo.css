@@ -1,5 +1,5 @@
 /* Hallmark · shape: app screen · genre: editorial · theme: custom (EVDrive's own tokens, shared with the landing page) · job: try · idea: "The app the landing page promises, working: a live night map under a bottom sheet, for rider, driver and team" · signature: the car driving the trip on the map while the sheet counts down beneath it
- * paper: oklch(96.8% 0.012 165) · accent: bottle green for the primary action and the current choice, charge lime only on the map (the live route, your car, the chargers) · body: Archivo inside the phone; Tektur, the dashboard-readout face, for the wordmark, the panel title, each screen's title and its one big readout (the charge, the earnings) · nav: the wordmark, the Ride/Drive/Teams switch, a way back to the site · imagery: the product built (the app itself) · states: loading (prices, the team), empty (search, booked today), error (no cars, team fails to load), full · v2.0.0 */
+ * paper: oklch(96.8% 0.012 165) · accent: bottle green for the primary action and the current choice, charge lime only on the map (the live route, your car, the chargers) · body: Archivo inside the phone; Albert Sans throughout, light for the one big readout (the charge, the earnings); Doto, the dot-matrix face, for the wordmark · nav: the wordmark, the Ride/Drive/Teams switch, a way back to the site · imagery: the product built (the app itself) · states: loading (prices, the team), empty (search, booked today), error (no cars, team fails to load), full · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, every name, place and price is sample data until EVDrive sends real ones; the panel says so in its first line */
 /* Hallmark · answered F7: the pill radius on .meter and .seek is the end of a bar, on .status--on and .status--off a state chip, on .d-seats and .search a control, and on .row__icon the round icon well phone apps use · answered F5: .row__icon is the round icon well of a phone list row and .icon-btn the floating back button over the map, both standard in ride apps · waive 39b: button.row is a two-line tap row in a phone list, where 56 to 64px is the platform norm */
 @import url("../tokens.css");
@@ -38,7 +38,8 @@
 body { min-height: 100dvh; background: var(--color-paper-2); }
 .d-bar { position: sticky; top: 0; z-index: var(--z-sticky-nav); height: var(--bar-h); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .d-bar__in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); height: 100%; }
-.wordmark { font: 600 1.625rem/1 var(--font-outlier); letter-spacing: -0.015em; text-decoration: none; color: var(--color-ink); white-space: nowrap; }
+.wordmark::before { content: ""; width: 0.6em; height: 0.92em; margin-right: 0.18em; background: var(--color-accent); clip-path: polygon(60% 0, 0 58%, 42% 58%, 30% 100%, 100% 38%, 56% 38%); }
+.wordmark { display: inline-flex; align-items: center; font: 800 1.5rem/1 var(--font-display); letter-spacing: -0.05em; text-decoration: none; color: var(--color-ink); white-space: nowrap; }
 .wordmark:hover { color: var(--color-accent); }
 .d-seats { display: flex; gap: var(--space-2xs); padding: var(--space-2xs); border-radius: var(--radius-pill); background: var(--color-paper-2); }
 .d-seats a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-md); border-radius: var(--radius-pill); font-weight: 600; text-decoration: none; color: var(--color-ink-2); transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
@@ -101,7 +102,7 @@ body { min-height: 100dvh; background: var(--color-paper-2); }
 .phone[data-mode="full"] .sheet { inset: var(--phone-top) 0 0; max-height: none; border-radius: 0; box-shadow: none; padding-top: var(--space-xs); }
 .phone[data-mode="full"][data-bare] .sheet { inset: 0; padding-top: var(--space-xl); }
 .sheet__in { display: grid; gap: var(--space-md); }
-.sheet__title { font: 700 var(--text-xl)/1.15 var(--font-display); letter-spacing: -0.005em; }
+.sheet__title { font: 600 var(--text-xl)/1.15 var(--font-display); letter-spacing: -0.025em; }
 .sheet__title--big { font-size: var(--text-2xl); }
 /* Headings take focus when a screen changes, so screen readers start there; they are not controls, so no ring */
 [data-focus]:focus, [data-focus]:focus-visible { outline: none; }
@@ -218,7 +219,7 @@ button.row:active { transform: translateY(1px); }
 /* Driver: charging between trips */
 .charge { display: grid; gap: var(--space-xs); }
 .charge__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm); }
-.charge__pct { font: 700 var(--text-3xl)/1 var(--font-display); }
+.charge__pct { font: 250 3.25rem/1 var(--font-display); letter-spacing: -0.05em; }
 .meter--charge { height: 12px; }
 .meter--charge span { background: linear-gradient(90deg, var(--color-field), var(--color-field-deep)); }
 
@@ -231,7 +232,7 @@ button.row:active { transform: translateY(1px); }
 .timer__run { stroke: var(--color-field); stroke-dasharray: 119.4; stroke-linecap: round; }
 .timer span { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 600; font-size: var(--text-sm); }
 .earn { display: grid; gap: var(--space-3xs); }
-.earn__num { font: 700 var(--text-2xl)/1.05 var(--font-display); }
+.earn__num { font: 300 2.5rem/1 var(--font-display); letter-spacing: -0.045em; }
 .legs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); }
 .legs li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: var(--space-sm); align-items: start; }
 .legs__mark { width: 12px; height: 12px; margin-top: var(--space-2xs); border-radius: 50%; border: 3px solid var(--color-field); }

@@ -9,7 +9,7 @@ fs.mkdirSync(out, { recursive: true });
 const URL = 'http://127.0.0.1:5190/app.html';
 
 (async () => {
-  const b = await puppeteer.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: 'new' });
+  const b = await puppeteer.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: 'new', protocolTimeout: 240000 });
   const errs = [], log = [];
   const page = async (vp) => { const p = await b.newPage(); p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); }); await p.setViewport(vp); return p; };
 
@@ -53,6 +53,7 @@ const URL = 'http://127.0.0.1:5190/app.html';
   log.push(['phone sw', await m.evaluate(() => [document.documentElement.scrollWidth, innerWidth].join('/'))]);
 
   /* The gallery */
+  await d.bringToFront(); // a background tab is never painted, so its screenshot would hang
   await d.goto('http://127.0.0.1:5190/screens.html', { waitUntil: 'networkidle0' }); await wait(2500);
   await d.screenshot({ path: `${out}/_gallery.png` });
   log.push(['gallery phones', await d.$$eval('.gallery__grid iframe', (f) => f.length)]);

@@ -9,7 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5a45'/%3E%3Cpath d='M18 5 9 18h6l-2 9 10-14h-6z' fill='%23c8f169'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@500..800&family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@200..700&family=Doto:wght@700..900&family=Fragment+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -29,7 +29,7 @@
 
   <main id="main">
     <!-- 1. Hero: the bottle-green field. Headline, line, actions and sample screen change with the seat. -->
-    <section class="hero dark" aria-labelledby="hero-title" data-hero>
+    <section class="hero dark" data-chapter="The city" aria-labelledby="hero-title" data-hero>
       <div class="hero__map" data-map></div>
       <div class="container hero__grid">
         <div class="hero__copy">
@@ -61,13 +61,13 @@
 
 
     <!-- 2. A band of what an electric car leaves out, moved by your scrolling -->
-    <section class="band" aria-label="What an electric car leaves out">
+    <section class="band" data-chapter="No petrol" aria-label="What an electric car leaves out">
       <div class="band__row" data-band="1"><span>No petrol</span><span class="band__bolt" aria-hidden="true"></span><span class="band__hollow">No exhaust</span><span class="band__bolt" aria-hidden="true"></span><span>No engine noise</span><span class="band__bolt" aria-hidden="true"></span><span class="band__hollow">No fuel queues</span><span class="band__bolt" aria-hidden="true"></span><span>No petrol</span><span class="band__bolt" aria-hidden="true"></span><span class="band__hollow">No exhaust</span></div>
       <div class="band__row" data-band="2" aria-hidden="true"><span class="band__hollow">No oil changes</span><span class="band__bolt"></span><span>Just a plug</span><span class="band__bolt"></span><span class="band__hollow">No oil changes</span><span class="band__bolt"></span><span>Just a plug</span><span class="band__bolt"></span><span class="band__hollow">No oil changes</span><span class="band__bolt"></span><span>Just a plug</span></div>
     </section>
 
     <!-- 3. One trip, sideways: pinned on wide screens, the track slides left as you scroll and a car drives the road -->
-    <section class="ride dark" id="steps" aria-labelledby="steps-title">
+    <section class="ride dark" data-chapter="How it works" id="steps" aria-labelledby="steps-title">
       <div class="ride__pin">
         <div class="container ride__head">
           <h2 id="steps-title" data-steps-head>One trip, start to finish</h2>
@@ -83,37 +83,35 @@
       </div>
     </section>
 
-    <!-- 4. The app, working: the live demo in a phone, with three moments to jump to for the chosen seat -->
-    <section class="try" id="try" aria-labelledby="try-title">
-      <div class="container try__grid">
-        <div class="try__text">
+    <!-- 4. The app, working: the live phone in the middle, its moments called out around it. Each callout moves the phone. -->
+    <section class="try" id="try" aria-labelledby="try-title" data-chapter="The app">
+      <div class="container">
+        <div class="try__head">
           <h2 id="try-title" data-split>Try the app before it ships</h2>
-          <p class="try__line">This phone works. Tap through it, or jump to a moment below. Every name, place and price in it is an example.</p>
-          <ul class="try__jumps" data-try-jumps>
-            <li><a href="/demo.html#ride/choose" data-route="ride/choose">Choose a car</a></li>
-            <li><a href="/demo.html#ride/matched" data-route="ride/matched">Watch your car arrive</a></li>
-            <li><a href="/demo.html#ride/done" data-route="ride/done">Arrive and rate the trip</a></li>
-          </ul>
-          <a class="btn btn--quiet" href="/demo.html#ride" data-try-full>Open the full demo</a>
+          <p class="try__line">This phone works. Tap it, or pick a moment beside it. Every name, place and price in it is an example.</p>
         </div>
-        <div class="try__phone">
-          <iframe class="try__frame" title="EVDrive app demo" src="/demo.html?embed#ride/home" loading="lazy" data-try-frame></iframe>
-          <a class="try__poster" href="/demo.html#ride/choose" data-try-poster>
-            <img src="/img/demo-ride.webp" width="390" height="844" loading="lazy" alt="The EVDrive app demo: choosing between EV Go, EV Comfort and EV XL on a map at night" data-try-img>
-            <span class="try__open">Open the app demo</span>
-          </a>
+        <div class="try__stage" data-try>
+          <ol class="try__side try__side--left" data-try-left></ol>
+          <div class="try__phone">
+            <iframe class="try__frame" title="EVDrive app demo" src="/demo.html?embed#ride/home" loading="lazy" data-try-frame></iframe>
+            <a class="try__poster" href="/demo.html#ride/choose" data-try-poster>
+              <img src="/img/demo-ride.webp" width="390" height="844" loading="lazy" alt="The EVDrive app demo: choosing between EV Go, EV Comfort and EV XL on a map at night" data-try-img>
+              <span class="try__open">Open the app demo</span>
+            </a>
+          </div>
+          <ol class="try__side try__side--right" data-try-right></ol>
         </div>
+        <p class="try__more"><a class="btn btn--quiet" href="/app.html" data-try-full>See the whole app</a></p>
       </div>
     </section>
 
-    <!-- 5. A quiet moment: the photograph, full width -->
-    <figure class="still container" data-slot="charging" data-alt="An electric car charging at the kerb at dusk">
-      <img src="/img/charge-1920.jpg" srcset="/img/charge-1280.jpg 1280w, /img/charge-1920.jpg 1920w" sizes="(min-width: 85rem) 1360px, 100vw" width="1920" height="1277" loading="lazy" alt="A charging cable plugged into a grey electric car at the kerb, city lights blurred behind" style="object-position: 62% 50%" data-photo>
-      <figcaption class="still__cap" data-keep>Between trips, a plug instead of a pump.</figcaption>
+    <!-- 5. A quiet moment: the photograph, full bleed, like a chapter of a film -->
+    <figure class="still" data-slot="charging" data-chapter="Charging" data-alt="An electric car charging at the kerb at dusk">
+      <img src="/img/charge-1920.jpg" srcset="/img/charge-1280.jpg 1280w, /img/charge-1920.jpg 1920w" sizes="100vw" width="1920" height="1277" loading="lazy" alt="A charging cable plugged into a grey electric car at the kerb, city lights blurred behind" style="object-position: 62% 50%" data-photo>
+      <figcaption class="still__cap" data-keep><span class="still__small">Between trips</span>A plug instead of a pump.</figcaption>
     </figure>
-
     <!-- 6. The meter: one trip in energy, or a driver's day in naira. Real sums, assumptions and prices printed under it. -->
-    <section class="trip" id="trip" aria-labelledby="trip-title">
+    <section class="trip" data-chapter="The meter" id="trip" aria-labelledby="trip-title">
       <div class="container trip__grid">
         <div class="trip__head">
           <h2 id="trip-title" data-split data-trip-title>Your trip, in kilowatt&#8209;hours</h2>
@@ -141,7 +139,7 @@
     </section>
 
     <!-- 7. What happens to an EV battery after the car: general facts, not EVDrive claims -->
-    <section class="after" id="after" aria-labelledby="after-title">
+    <section class="after" data-chapter="The battery" id="after" aria-labelledby="after-title">
       <div class="container">
         <h2 id="after-title" data-split>Where an EV battery goes next</h2>
         <p class="after__intro">A battery too tired for a full day of trips still has a long way to go.</p>
@@ -154,7 +152,7 @@
     </section>
 
     <!-- 8. Questions people ask about electric cars: general answers, never EVDrive's own rules -->
-    <section class="faq" id="faq" aria-labelledby="faq-title">
+    <section class="faq" data-chapter="Questions" id="faq" aria-labelledby="faq-title">
       <div class="container faq__grid">
         <div class="faq__head">
           <h2 id="faq-title" data-split>Questions about going electric</h2>
@@ -190,7 +188,7 @@
     </section>
 
     <!-- 9. The close: three seats as three doors, the open one holds its action -->
-    <section class="start" id="start" aria-labelledby="start-title">
+    <section class="start" data-chapter="Start" id="start" aria-labelledby="start-title">
       <div class="container">
         <h2 id="start-title" class="start__title" data-split>Start from your seat</h2>
         <div class="doors">
@@ -268,6 +266,7 @@
     <p class="foot__giant" aria-hidden="true" data-mark>EVDrive</p>
   </footer>
 
+  <p class="hud" aria-hidden="true"><span data-hud-n>01</span><span class="hud__of">/ <span data-hud-total>09</span></span><span data-hud-t>The city</span></p>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

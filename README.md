@@ -24,8 +24,13 @@ Open `#ride`, `#drive` or `#teams` to land on a seat directly. These are the lin
 ## Colour
 Bottle green (recycled glass) for the hero, the sideways trip and the footer. Sea-glass green for the page. Charge lime only for what is live: the main button on green, the battery bars, the highlighted cars on the map.
 
-## Type
-**Tektur** for headings, figures and the wordmark: a squared face that reads like a car's dashboard readout. **Archivo** for everything else. Both are free Google Fonts. Five other pairings were set side by side before choosing (`research/fonts/specimen.png`); the old pair, Clash Display and Onest, is one of the most common choices right now and read as generic.
+## Type and motion
+Learned from Mustakheem Amoo's projects (Noir, ami, Shanghai, Asake, Cravvingss; captures and frames in `research/mustakheem/` and `research/projects/`, made with `research/film.cjs`): big, light display type against small text, smooth scrolling, and calm motion.
+- **Albert Sans** for everything: weight 200 to 300 for headlines and big numbers, 400 to read, 600 for labels and buttons.
+- **Fragment Mono** only for readouts: the chapter counter, the app card's status, the numbered callouts.
+- **Doto**, a dot-matrix face like a charger's screen, for the scrolling word band, the step numbers and the giant footer word. The wordmark is Albert Sans heavy with a small bolt.
+- **Lenis** smooth scrolling on the landing page, tied into GSAP ScrollTrigger. Off for anyone who asks for reduced motion.
+- **A chapter counter** bottom left ("04 / 09, The app"), the word band **floods the screen green** as you reach it, the charging photo is **full bleed** like a film chapter, and "Try the app" puts the live phone in the middle with **numbered callouts** around it (Cravvingss style). Magnetic buttons and the scroll-speed lean are gone.
 
 ## Sections
 1. **Hero on a live city map**: an animated night map (drawn in code, `src/map.js`) fills the hero. Electric cars drive the streets and chargers pulse. Each seat plays its own scene on the map: a car coming to pick you up (Ride), a request and then a trip (Drive), or three cars arriving at one office (Teams). The seat switch in the nav (a sliding green pill) swaps the headline word by word, the buttons and the example app screen. There is a "Pause the map" button, and the map stops on its own once it is off screen.

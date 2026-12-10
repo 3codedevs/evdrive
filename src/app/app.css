@@ -1,5 +1,5 @@
 /* Hallmark · shape: app screen · genre: editorial · theme: custom (EVDrive's own tokens) · job: show the product · idea: "The rider app people download: home, services, activity, account, as it will look on a phone" · signature: the home screen, a big Where to? over saved places, car tiles and an electric-month card
- * display: Tektur for screen titles, figures and the wordmark · body: Archivo · nav: a bottom tab bar inside the phone · v2.0.0 */
+ * display: Albert Sans, light for greetings and figures, semibold for titles · outlier: Doto for the wordmark · nav: a bottom tab bar inside the phone · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the rider, trips and balance are sample data, said beside the phone */
 /* Hallmark · answered F7: the pill radius on .where, .chip and the tab bar's active mark is a control · answered F5: .row__icon is the round icon well of a phone list row */
 @import url("../tokens.css");
@@ -16,7 +16,8 @@ body { min-height: 100dvh; background: var(--color-paper-2); }
 
 /* ---------- The page around the phone ---------- */
 .a-bar { position: sticky; top: 0; z-index: var(--z-sticky-nav); display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); height: var(--bar-h); padding-inline: var(--gutter); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.wordmark { font: 700 1.5rem/1 var(--font-display); letter-spacing: -0.015em; color: var(--color-ink); text-decoration: none; }
+.wordmark::before { content: ""; width: 0.6em; height: 0.92em; margin-right: 0.18em; background: var(--color-accent); clip-path: polygon(60% 0, 0 58%, 42% 58%, 30% 100%, 100% 38%, 56% 38%); }
+.wordmark { display: inline-flex; align-items: center; font: 800 1.45rem/1 var(--font-display); letter-spacing: -0.05em; color: var(--color-ink); text-decoration: none; }
 .wordmark:hover { color: var(--color-accent); }
 .a-bar__links { display: flex; gap: var(--space-2xs); }
 .a-bar__links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-md); border-radius: var(--radius-pill); font-weight: 600; font-size: var(--text-sm); text-decoration: none; color: var(--color-ink-2); transition: background-color var(--dur-micro) var(--ease-out); }
@@ -24,7 +25,7 @@ body { min-height: 100dvh; background: var(--color-paper-2); }
 .a-bar__links a[aria-current] { background: var(--color-field); color: var(--color-field-ink); }
 .a-main { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: var(--space-2xl); max-width: var(--container); margin-inline: auto; padding: var(--space-xl) var(--gutter); }
 .a-side { position: sticky; top: calc(var(--bar-h) + var(--space-xl)); align-self: start; display: grid; gap: var(--space-md); }
-.a-side h1 { font: 700 var(--text-2xl)/1.05 var(--font-display); }
+.a-side h1 { font: 300 var(--text-3xl)/1 var(--font-display); letter-spacing: -0.045em; }
 .a-side p { color: var(--color-ink-2); }
 .a-jump { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--color-rule); }
 .a-jump a { display: flex; align-items: center; min-height: 38px; margin-left: -2px; padding: 0 var(--space-md); border-left: 2px solid transparent; font-size: var(--text-sm); color: var(--color-ink-2); text-decoration: none; }
@@ -54,7 +55,7 @@ body { min-height: 100dvh; background: var(--color-paper-2); }
 .tabs a:active { transform: scale(0.96); }
 
 /* ---------- Shared pieces ---------- */
-.title { font: 700 1.875rem/1.1 var(--font-display); letter-spacing: -0.01em; }
+.title { font: 600 1.875rem/1.1 var(--font-display); letter-spacing: -0.03em; }
 .title--sm { font-size: var(--text-xl); }
 .sub-title, .sec-head h2 { font: 700 var(--text-lg)/1.2 var(--font-display); margin-top: var(--space-xs); }
 .sec-head { display: flex; align-items: baseline; justify-content: space-between; }
@@ -105,7 +106,7 @@ body { min-height: 100dvh; background: var(--color-paper-2); }
 .splash { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--space-sm); background: var(--color-field); color: var(--color-field-ink); }
 .splash__mark { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 26px; background: var(--color-night); color: var(--color-charge); }
 .splash__mark .ic { width: 44px; height: 44px; }
-.splash__word { font: 700 2.5rem/1 var(--font-display); letter-spacing: -0.015em; }
+.splash__word { font: 800 2.5rem/1 var(--font-outlier); letter-spacing: 0; }
 .splash__line { color: var(--color-field-muted); }
 .app[data-screen="splash"] .splash__mark { animation: rise var(--dur-long) var(--ease-out) both; }
 .app[data-screen="splash"] .splash__word, .app[data-screen="splash"] .splash__line { animation: rise var(--dur-long) var(--ease-out) 120ms both; }
@@ -113,8 +114,9 @@ body { min-height: 100dvh; background: var(--color-paper-2); }
 
 /* ---------- Home ---------- */
 .top { display: flex; align-items: center; justify-content: space-between; }
-.top__word { font: 700 1.5rem/1 var(--font-display); letter-spacing: -0.015em; }
-.hello { font: 700 var(--text-2xl)/1.1 var(--font-display); margin-top: var(--space-xs); }
+.top__word { display: inline-flex; align-items: center; font: 800 1.4rem/1 var(--font-display); letter-spacing: -0.05em; }
+.top__word::before { content: ""; width: 0.6em; height: 0.92em; margin-right: 0.18em; background: var(--color-accent); clip-path: polygon(60% 0, 0 58%, 42% 58%, 30% 100%, 100% 38%, 56% 38%); }
+.hello { font: 300 2.25rem/1.02 var(--font-display); letter-spacing: -0.045em; margin-top: var(--space-xs); }
 .where { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); min-height: 60px; padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-lg); border-radius: var(--radius-pill); background: var(--color-paper-2); text-decoration: none; box-shadow: inset 0 0 0 1px var(--color-rule); transition: box-shadow var(--dur-micro) var(--ease-out); }
 .where:hover { box-shadow: inset 0 0 0 1.5px var(--color-ink-2); }
 .where__q { display: flex; align-items: center; gap: var(--space-sm); font: 700 var(--text-lg)/1 var(--font-display); }
@@ -148,7 +150,7 @@ body { min-height: 100dvh; background: var(--color-paper-2); }
 .promo--lime .promo__line { color: var(--color-ink-2); }
 .impact { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--space-sm); padding: var(--space-md); border-radius: var(--radius-card); background: var(--color-paper-2); }
 .impact__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-field); color: var(--color-charge); }
-.impact__big { display: block; font: 700 var(--text-2xl)/1.1 var(--font-display); }
+.impact__big { display: block; font: 300 var(--text-3xl)/1 var(--font-display); letter-spacing: -0.04em; }
 .trip { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; gap: var(--space-sm); padding-block: var(--space-xs); text-decoration: none; border-bottom: var(--rule-hair) solid var(--color-rule); }
 .trip:last-child { border-bottom: 0; }
 .trip:hover .row__title { text-decoration: underline; }
@@ -202,7 +204,7 @@ body { min-height: 100dvh; background: var(--color-paper-2); }
 .version { font-size: var(--text-xs); color: var(--color-muted); text-align: center; }
 .cashcard { display: grid; gap: var(--space-xs); justify-items: start; padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-field); color: var(--color-field-ink); }
 .cashcard .row__sub { color: var(--color-field-muted); }
-.cashcard__big { font: 700 2.5rem/1 var(--font-display); }
+.cashcard__big { font: 300 3rem/1 var(--font-display); letter-spacing: -0.045em; }
 
 /* ---------- Flows from the demo, inside the app ---------- */
 .flow { position: absolute; inset: 0; }

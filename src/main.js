@@ -2,6 +2,8 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { HERO, METER, SCREEN, SEATS, STEPS, TRY } from './content.js';
 import { createMap } from './map.js';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -9,6 +11,15 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const stillQuery = matchMedia('(prefers-reduced-motion: reduce)');
 const moving = () => !stillQuery.matches;
+
+/* ---------- Smooth scrolling, the weighted glide of a film reel (off for reduced motion) ---------- */
+const lenis = moving() ? new Lenis({ duration: 1.15, anchors: { offset: -80 }, prevent: (node) => !!node.closest?.('iframe, .try__phone') }) : null;
+if (lenis) {
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+const glideTo = (target) => (lenis ? lenis.scrollTo(target, { offset: -80 }) : (typeof target === 'number' ? scrollTo(0, target) : document.querySelector(target)?.scrollIntoView()));
 
 /* ---------- Splitting text into words (headings) and letters (the big wordmark) ---------- */
 const splitWords = (el, words = el.textContent.trim().split(/\s+/)) => {
@@ -125,7 +136,7 @@ $$('[data-seat-link]').forEach(a => a.addEventListener('click', e => {
   e.preventDefault();
   history.replaceState(null, '', `#${a.dataset.seatLink}`);
   go(a.dataset.seatLink);
-  if (a.closest('.foot')) window.scrollTo({ top: 0, behavior: moving() ? 'smooth' : 'auto' });
+  if (a.closest('.foot')) glideTo(0);
 }));
 addEventListener('hashchange', () => { const s = seatFromHash(); if (s) go(s); });
 
@@ -209,22 +220,37 @@ function routeFrame(route) {
   } catch (e) { /* not loaded yet: fall through */ }
   frame.src = `/demo.html?embed#${route}`;
 }
+/* The moments called out around the phone: half on each side, numbered like chapters */
+const callout = ([title, line, route], i) => `<li><a class="callout" href="/demo.html#${route}" data-route="${route}"><span class="callout__n">${String(i + 1).padStart(2, '0')}</span><span class="callout__t">${title}</span><span class="callout__l">${line}</span></a></li>`;
 function setTry(next) {
-  const list = TRY[next];
-  $('[data-try-jumps]').innerHTML = list.map(([label, route]) => `<li><a href="/demo.html#${route}" data-route="${route}">${label}</a></li>`).join('');
-  $('[data-try-full]').href = `/demo.html#${next}`;
-  $('[data-try-poster]').href = `/demo.html#${list[0][1]}`;
+  const list = TRY[next], half = Math.ceil(list.length / 2);
+  $('[data-try-left]').innerHTML = list.slice(0, half).map((c, i) => callout(c, i)).join('');
+  $('[data-try-right]').innerHTML = list.slice(half).map((c, i) => callout(c, i + half)).join('');
+  $('[data-try-poster]').href = `/demo.html#${list[0][2]}`;
   const img = $('[data-try-img]');
   img.src = `/img/demo-${next}.webp`;
   img.alt = POSTER_ALT[next];
   if (frame) routeFrame(next);
 }
-$('[data-try-jumps]').addEventListener('click', (e) => {
+$('[data-try]').addEventListener('click', (e) => {
   const a = e.target.closest('[data-route]');
   if (!a || !frameShown()) return;
   e.preventDefault();
   routeFrame(a.dataset.route);
+  $$('.callout').forEach((c) => c.toggleAttribute('aria-current', c === a));
 });
+
+/* ---------- The chapter counter: a small readout, like a film's, naming where you are ---------- */
+const chapters = $$('[data-chapter]');
+$('[data-hud-total]').textContent = String(chapters.length).padStart(2, '0');
+chapters.forEach((el, i) => ScrollTrigger.create({
+  trigger: el, start: 'top 55%', end: 'bottom 55%', refreshPriority: -1, // measured after the pinned sections
+  onToggle: (self) => {
+    if (!self.isActive) return;
+    $('[data-hud-n]').textContent = String(i + 1).padStart(2, '0');
+    $('[data-hud-t]').textContent = el.dataset.chapter;
+  }
+}));
 
 /* ---------- First render ---------- */
 go(seatFromHash() || 'ride', { first: true });
@@ -249,17 +275,21 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   const bandST = { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: 0.4, invalidateOnRefresh: true };
   gsap.fromTo(rows[0], { x: 0 }, { x: () => travel(rows[0]), ease: 'none', scrollTrigger: bandST });
   gsap.fromTo(rows[1], { x: () => travel(rows[1]) }, { x: 0, ease: 'none', scrollTrigger: { ...bandST } });
-  const lean = gsap.quickTo(rows, 'skewX', { duration: 0.5, ease: 'power3.out' });
-  ScrollTrigger.create({ trigger: '.band', start: 'top bottom', end: 'bottom top', onUpdate: self => lean(gsap.utils.clamp(-10, 10, self.getVelocity() / -260)) });
+
+  // The band floods the whole screen green as you reach it, and hands over to the green trip below
+  gsap.fromTo('.band', { '--flood': 0 }, { '--flood': 1, ease: 'none', scrollTrigger: { trigger: '.band', start: 'top 70%', end: 'center 45%', scrub: true } });
+
+  // The photograph's line rises out of the dark
+  gsap.from('.still__cap', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.still', start: 'top 45%', once: true } });
 
   // Section heads rise word by word as they come into view
   $$('h2[data-split]').forEach(h => {
     const words = splitWords(h);
-    gsap.from(words, { yPercent: 110, duration: 0.7, ease: 'power3.out', stagger: 0.05, scrollTrigger: { trigger: h, start: 'top 85%', once: true } });
+    gsap.from(words, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.06, scrollTrigger: { trigger: h, start: 'top 85%', once: true } });
   });
 
   // The photograph opens up from a narrower frame and eases out of a zoom
-  gsap.fromTo('.still', { clipPath: 'inset(12% 14% 12% 14% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', ease: 'none', scrollTrigger: { trigger: '.still', start: 'top 90%', end: 'center 55%', scrub: true } });
+  gsap.fromTo('.still', { clipPath: 'inset(10% 12% 10% 12% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '.still', start: 'top 90%', end: 'center 55%', scrub: true } });
   gsap.fromTo('[data-photo]', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.still', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   // The trip figures count up from zero the first time they are seen
@@ -284,15 +314,6 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   mark.innerHTML = [...mark.textContent].map(c => `<span class="ch">${c}</span>`).join('');
   gsap.from('.foot__giant .ch', { yPercent: 100, duration: 1, ease: 'power4.out', stagger: 0.06, scrollTrigger: { trigger: '.foot', start: 'top 85%', once: true } });
 
-  // Buttons lean toward the pointer
-  if (matchMedia('(pointer: fine)').matches) {
-    $$('.btn').forEach(btn => {
-      const x = gsap.quickTo(btn, 'x', { duration: 0.4, ease: 'power3.out' });
-      const y = gsap.quickTo(btn, 'y', { duration: 0.4, ease: 'power3.out' });
-      btn.addEventListener('pointermove', e => { const r = btn.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * 0.25); y((e.clientY - r.top - r.height / 2) * 0.35); });
-      btn.addEventListener('pointerleave', () => { x(0); y(0); });
-    });
-  }
 });
 
 /* ---------- One trip, sideways: pinned on wide screens ---------- */

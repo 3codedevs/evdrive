@@ -1,0 +1,53 @@
+{
+  "title": "NOIR — N/01",
+  "height": 29107,
+  "libs": {
+    "gsap": false,
+    "ScrollTrigger": false,
+    "lenis": true,
+    "three": false,
+    "locomotive": false
+  },
+  "canvas": 0,
+  "video": 8,
+  "img": 0,
+  "fonts": [
+    "\"JetBrains Mono\"",
+    "\"Archivo Variable\""
+  ],
+  "anim": [
+    "cue",
+    "ecg",
+    "grain"
+  ],
+  "res": [
+    "index-Bz4-okZM.js",
+    "archivo-latin-wdth-normal-DY7AcnAa.woff2",
+    "jetbrains-mono-latin-400-normal-V6pRDFza.woff2",
+    "jetbrains-mono-latin-500-normal-BWZEU5yA.woff2",
+    "trailer.webm",
+    "reveal.webm",
+    "launch.webm",
+    "brakes.webm",
+    "brakes.webm",
+    "onboard.webm",
+    "brakes.webm",
+    "onboard.webm",
+    "onboard.webm",
+    "rain.webm",
+    "helmet.webm",
+    "tunnel.webm"
+  ],
+  "headings": [
+    "NOIR",
+    "OUT OF THE DARK.",
+    "LIGHTS OUT.",
+    "HEAT IS A TOOL.",
+    "EYE LEVEL.",
+    "ANY WEATHER.",
+    "THE ONE INSIDE.",
+    "IN NUMBERS.",
+    "INTO THE NIGHT."
+  ],
+  "links": []
+}

@@ -1,0 +1,47 @@
+{
+  "title": "SHANGHAI — CITY ARCHIVE / 001",
+  "height": 15040,
+  "libs": {
+    "gsap": false,
+    "ScrollTrigger": false,
+    "lenis": true,
+    "three": false,
+    "locomotive": false
+  },
+  "canvas": 0,
+  "video": 5,
+  "img": 13,
+  "fonts": [
+    "\"Inter Tight\"",
+    "\"IBM Plex Mono\"",
+    "\"Noto Serif SC\"",
+    "\"Instrument Serif\""
+  ],
+  "anim": [
+    "chapter-in",
+    "blink",
+    "grain"
+  ],
+  "res": [
+    "index-DKwze6Px.js",
+    "ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2",
+    "inter-tight-latin-300-normal-D984wGGM.woff2",
+    "inter-tight-latin-400-normal-iW8qmuJY.woff2",
+    "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+    "noto-serif-sc-115-300-normal-PGReA8Ea.woff2",
+    "noto-serif-sc-116-300-normal-BuL5hIfN.woff2",
+    "noto-serif-sc-109-300-normal-CjIlyXiX.woff2",
+    "noto-serif-sc-117-300-normal-Cn2oK4eI.woff2",
+    "noto-serif-sc-118-300-normal-wsfuRV1D.woff2",
+    "shanghai.mp4"
+  ],
+  "headings": [
+    "SHANGHAI SHANGHAI",
+    "SHANGHAI never STANDS STILL.",
+    "THE RIVER",
+    "OLD CITY. New CITY.",
+    "INDEX OF a moving CITY.",
+    "SHANGHAI SHANGHAI"
+  ],
+  "links": []
+}

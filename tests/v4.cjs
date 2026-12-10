@@ -33,7 +33,7 @@ const URL = 'http://127.0.0.1:5190/';
   const frameHash = () => d.$eval('[data-try-frame]', (f) => { try { return f.contentWindow.location.hash; } catch (e) { return 'cross-origin'; } });
   log.push(['try frame', await frameHash()]);
   await d.screenshot({ path: `${out}/v4-try.png` });
-  await d.click('[data-try-jumps] a:nth-child(1), [data-try-jumps] li:nth-child(1) a'); await wait(1800);
+  await d.click('[data-try-left] li:nth-child(2) .callout'); await wait(1800);
   log.push(['jump 1', await frameHash(), await d.evaluate(() => location.pathname)]);
   await d.screenshot({ path: `${out}/v4-try-jump.png` });
 
@@ -57,7 +57,7 @@ const URL = 'http://127.0.0.1:5190/';
   // Switch seat to Drive from the nav: the meter moves to a driver's day, the phone to the driver side
   await d.evaluate(() => scrollTo(0, 0)); await wait(400);
   await d.click('.nav [data-seat-link="drive"]'); await wait(1500);
-  log.push(['drive seat', await d.$eval('[aria-pressed="true"][data-mode]', (e) => e.dataset.mode), await frameHash(), await d.$$eval('[data-try-jumps] a', (as) => as.map((a) => a.textContent).join(', '))]);
+  log.push(['drive seat', await d.$eval('[aria-pressed="true"][data-mode]', (e) => e.dataset.mode), await frameHash(), await d.$$eval('.callout__t', (as) => as.map((a) => a.textContent).join(', '))]);
   await d.screenshot({ path: `${out}/v4-hero-drive.png` });
   await d.click('.nav [data-seat-link="ride"]'); await wait(1500);
   log.push(['ride seat', await d.$eval('[aria-pressed="true"][data-mode]', (e) => e.dataset.mode), await frameHash()]);

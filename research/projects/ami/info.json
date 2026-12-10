@@ -1,0 +1,47 @@
+{
+  "title": "ami — The Art of Scent",
+  "height": 14905,
+  "libs": {
+    "gsap": false,
+    "ScrollTrigger": false,
+    "lenis": true,
+    "three": false,
+    "locomotive": false
+  },
+  "canvas": 1,
+  "video": 0,
+  "img": 1,
+  "fonts": [
+    "\"Cormorant Garamond\"",
+    "Jost"
+  ],
+  "anim": [
+    "drop"
+  ],
+  "res": [
+    "9d1a4459bf7341dd-s.p.2cj9ot4txxook.woff2",
+    "a2dbbda81b12556c-s.p.09x3mvbz8w24y.woff2",
+    "e903340080e62009-s.p.1v8qx1p8i4car.woff2",
+    "1kbt14nefgsiq.js",
+    "0jo3lv8klof30.js",
+    "2_8musz232eyp.js",
+    "turbopack-3ftgsa4fqfocy.js",
+    "2corl6wyj4669.js",
+    "39lth9hu5jy3x.js"
+  ],
+  "headings": [
+    "ami",
+    "Welcome to ami.",
+    "The Collection",
+    "Four ways to be remembered.",
+    "Nuit Ivoire",
+    "Vert Atlas",
+    "Blanche Heure",
+    "Oud Bâtir",
+    "A scent becomes a memory.",
+    "What does your presence smell like?",
+    "Nuit Ivoire",
+    "Your scent. Your signature."
+  ],
+  "links": []
+}

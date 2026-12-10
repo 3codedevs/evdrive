@@ -1,0 +1,34 @@
+{
+  "title": "KIMTECH, Mustakheem Amoo",
+  "height": 2477,
+  "libs": {
+    "gsap": false,
+    "ScrollTrigger": false,
+    "lenis": false,
+    "three": false,
+    "locomotive": false
+  },
+  "canvas": 0,
+  "video": 0,
+  "img": 1,
+  "fonts": [
+    "\"Inter Tight Variable\""
+  ],
+  "anim": [
+    "pill-in"
+  ],
+  "res": [
+    "index-DmMjTNIi.js",
+    "inter-tight-latin-wght-normal-DX-nOvPD.woff2"
+  ],
+  "headings": [
+    "KIMTECH",
+    "The company",
+    "The site",
+    "Built with",
+    "Let's build something."
+  ],
+  "links": [
+    "https://kimtech.vercel.app/"
+  ]
+}

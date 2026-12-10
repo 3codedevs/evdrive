@@ -1,10 +1,10 @@
 /* Hallmark · shape: gallery · genre: editorial · theme: custom (EVDrive's own tokens) · job: show the product · idea: "Every screen of the rider app, live, side by side" · signature: a wall of working phones
- * display: Tektur · body: Archivo · nav: the wordmark and the three pages · v2.0.0 */
+ * display: Albert Sans · body: Albert Sans · outlier: Doto · nav: the wordmark and the three pages · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, sample data, said under the title */
 @import url("./app.css");
 
 .gallery { max-width: var(--container); margin-inline: auto; padding: var(--space-2xl) var(--gutter) var(--space-4xl); }
-.gallery h1 { font: 700 var(--text-display-s)/1 var(--font-display); letter-spacing: var(--tracking-display); }
+.gallery h1 { font: 250 var(--text-display)/0.95 var(--font-display); letter-spacing: var(--tracking-display); }
 .gallery__line { margin-top: var(--space-md); max-width: 56ch; font-size: var(--text-lead); color: var(--color-ink-2); }
 .gallery__grid { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--space-2xl) var(--space-xl); }
 .gallery__grid li { display: grid; gap: var(--space-sm); justify-items: center; }
