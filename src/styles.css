@@ -312,7 +312,18 @@ html:not(.js) .seats a[aria-current="page"] { background: var(--color-field); }
   .seats a { padding: 0 var(--space-md); }
   .form { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 60rem) {
+  /* Phones and tablets: no pinning, so no room kept for a pinned header; tighter rhythm */
+  .ride__pin { padding-block: var(--space-2xl); gap: var(--space-xl); }
+  .band { padding-block: var(--space-2xl); }
+  .hero__title { font-weight: 300; }
+  .still { height: 88svh; }
+}
 @media (max-width: 40rem) {
+  .wordmark { min-height: 44px; }
+  .foot__small a { display: inline-block; padding-block: var(--space-sm); }
+  .screen__cap a { display: inline-block; padding-block: var(--space-xs); }
+  .start__title { font-size: clamp(3rem, 15vw, 4.5rem); }
   .nav { padding-inline: var(--space-2xs); }
   .nav__in { padding-inline: var(--space-md) var(--space-3xs); }
   .nav .wordmark { font-size: 1.3rem; }
