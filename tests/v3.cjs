@@ -28,7 +28,7 @@ const out = path.join(__dirname, '..', 'screenshots');
   await scrollTo(H); await wait(1500); await p.screenshot({ path: `${out}/v3-foot.png` });
   console.log('height', H, 'sw', await p.evaluate(() => document.documentElement.scrollWidth));
   // pause control
-  await scrollTo(0); await p.click('[data-map-toggle]'); console.log('toggle now says:', await p.evaluate(() => document.querySelector('[data-map-toggle]').textContent));
+  console.log('pause button gone:', await p.evaluate(() => !document.querySelector('[data-map-toggle]')));
   console.log(errs.length ? 'ERRORS ' + errs.join(' | ') : 'no errors');
   await b.close();
 })();

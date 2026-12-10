@@ -67,12 +67,6 @@ html:not(.js) .seats a[aria-current="page"] { background: var(--color-field); }
 .map__pin-dot { fill: var(--color-paper); stroke: var(--color-night); stroke-width: 4; }
 .map__pin-ring { fill: none; stroke: var(--color-paper); stroke-width: 3; }
 .map__pin-label { fill: var(--color-paper); font: 600 26px var(--font-body); text-anchor: middle; }
-.map__toggle { position: absolute; left: var(--space-md); bottom: var(--space-md); z-index: var(--z-raised); min-height: 44px; padding: 0 var(--space-md); border: 1px solid color-mix(in oklab, var(--color-field-ink) 40%, transparent); border-radius: var(--radius-pill); background: color-mix(in oklab, var(--color-night) 70%, transparent); color: var(--color-field-ink); font-size: var(--text-sm); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
-.map__toggle:hover { background: var(--color-night); }
-.map__toggle:active { transform: translateY(1px); }
-.map__toggle:focus-visible { outline: 2px solid var(--color-charge); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .map__toggle { display: none; } }
-html:not(.js) .map__toggle { display: none; }
 .hero__grid { flex: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: center; padding-block: var(--space-2xl); }
 .hero__title { font-size: var(--text-display); font-weight: 700; line-height: 0.98; letter-spacing: var(--tracking-display); max-width: 13ch; }
 .hero__line { margin-top: var(--space-lg); font-size: var(--text-lead); max-width: 36ch; color: var(--color-field-muted); }
@@ -134,14 +128,15 @@ html:not(.js) .map__toggle { display: none; }
 
 /* ---------- 3. One trip, sideways ---------- */
 .ride { background: var(--color-field); overflow: clip; }
-.ride__pin { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: var(--space-2xl); padding-block: var(--space-3xl) var(--space-2xl); }
+.ride__pin { height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: clamp(var(--space-md), 4svh, var(--space-2xl)); padding-block: calc(var(--nav-h) + clamp(var(--space-xs), 3svh, var(--space-xl))) clamp(var(--space-md), 5svh, var(--space-2xl)); }
+.ride h2 { font-size: min(var(--text-section), 7svh); }
 .ride__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-lg); }
 .ride__battery { display: grid; justify-items: end; color: var(--color-field-muted); }
-.ride__battery b { font: 700 var(--text-figure)/0.9 var(--font-display); color: var(--color-charge); font-variant-numeric: tabular-nums; }
+.ride__battery b { font: 700 min(var(--text-figure), 12svh)/0.9 var(--font-display); color: var(--color-charge); font-variant-numeric: tabular-nums; }
 .ride__track { list-style: none; margin: 0; padding: 0 var(--gutter); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(20rem, 30rem); gap: var(--space-xl); width: max-content; min-width: 100%; box-sizing: border-box; }
-.stop { position: relative; display: grid; align-content: start; gap: var(--space-sm); min-height: 22rem; padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-field-2); }
-.stop__n { font: 700 clamp(5rem, 9vw, 8.5rem)/0.8 var(--font-display); color: var(--color-field-deep); }
-.stop h3 { margin-top: auto; font-size: var(--text-2xl); font-weight: 700; line-height: 1.05; }
+.stop { position: relative; display: grid; align-content: start; gap: var(--space-sm); min-height: clamp(11rem, 38svh, 22rem); padding: clamp(var(--space-md), 3.5svh, var(--space-xl)) var(--space-xl); border-radius: var(--radius-card); background: var(--color-field-2); }
+.stop__n { font: 700 clamp(3rem, min(9vw, 13svh), 8.5rem)/0.8 var(--font-display); color: var(--color-field-deep); }
+.stop h3 { margin-top: auto; font-size: min(var(--text-2xl), 5svh); font-weight: 700; line-height: 1.05; }
 .stop p { color: var(--color-field-muted); max-width: 30ch; }
 .ride__road { position: relative; margin-inline: var(--gutter); height: 6px; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--color-field-ink) 22%, transparent); }
 .ride__car { position: absolute; left: 0; top: calc(-1 * var(--space-xs)); width: 44px; height: 22px; border-radius: 8px; background: var(--color-charge); }
@@ -257,7 +252,7 @@ html:not(.js) .map__toggle { display: none; }
   .screen__cap { text-align: left; }
   .trip__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
   .hero__map::after { background: linear-gradient(0deg, var(--color-night) 0%, color-mix(in oklab, var(--color-night) 75%, transparent) 60%, color-mix(in oklab, var(--color-night) 55%, transparent) 100%); }
-  .ride__pin { min-height: 0; }
+  .ride__pin { height: auto; }
   .ride__track { grid-auto-flow: row; grid-auto-columns: auto; width: auto; }
   .ride__road { display: none; }
   .ride__battery { justify-items: start; }

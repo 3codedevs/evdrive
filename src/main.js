@@ -31,14 +31,9 @@ const alignMap = () => {
 addEventListener('resize', alignMap);
 document.fonts?.ready.then(alignMap);
 addEventListener('load', alignMap);
-const mapToggle = $('[data-map-toggle]');
-let mapHeld = false, heroSeen = true;
-const syncMap = () => {
-  const run = heroSeen && !mapHeld && moving();
-  run ? map.play() : map.pause();
-  mapToggle.textContent = mapHeld ? 'Play the map' : 'Pause the map';
-};
-mapToggle.addEventListener('click', () => { mapHeld = !mapHeld; syncMap(); });
+let heroSeen = true;
+// The map runs only while the hero is on screen, and never under reduced motion
+const syncMap = () => { heroSeen && moving() ? map.play() : map.pause(); };
 ScrollTrigger.create({ trigger: '[data-hero]', start: 'top bottom', end: 'bottom top', onToggle: self => { heroSeen = self.isActive; syncMap(); } });
 
 /* ---------- The seat pill slides under the chosen seat ---------- */
