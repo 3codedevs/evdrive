@@ -56,6 +56,9 @@ const fresh = () => ({
   booking: null
 });
 let S = fresh();
+/* Opened from the app with a saved place (demo.html?dest=work): start the trip there */
+const askedDest = new URLSearchParams(location.search).get('dest');
+if (askedDest && place(askedDest)) S.dest = askedDest;
 
 const trip = () => {
   const d = place(S.dest);

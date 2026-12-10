@@ -46,6 +46,9 @@ Bottle green (recycled glass) for the hero, the sideways trip and the footer. Se
 
 All motion is GSAP (with ScrollTrigger) and switches off for anyone whose device asks for reduced motion.
 
+## The rider app (`app.html`) and every screen (`screens.html`)
+What riders download from the Play Store and App Store, the way Uber's app looks: a tab bar (Home, Services, Activity, Account), an opening screen, a home screen with a big "Where to?", saved places, ride tiles with car drawings, promo cards and an "electric month" card, a Services grid, trip history with route maps and a receipt per trip, the account page and a wallet. "Where to?", Driver mode and the Business profile open the working flows from the demo inside the app. `screens.html` shows every screen side by side, live; `node tests/app.cjs` taps through it and exports each screen as a phone-sized PNG to `screenshots/app/` (ready for a pitch deck). The rider, trips and balance are sample data, in `src/app/app.js`.
+
 ## App demo (`demo.html`)
 A clickable demo of the app at `http://127.0.0.1:5190/demo.html`, linked from the example screen in the hero. On a laptop it shows a phone beside a panel; on a phone it fills the screen like the real app. Every screen has its own link (for example `demo.html#drive/request`), so you can send someone straight to one.
 
