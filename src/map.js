@@ -29,7 +29,8 @@ const lengthOf = (pts) => pts.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] -
 export function createMap(host, { still }) {
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'xMidYMid slice', class: 'map', 'aria-hidden': 'true' });
   host.prepend(svg);
-  const world = el('g', { transform: `rotate(-9 ${W / 2} ${H / 2}) translate(-180 20)` }, svg);
+  let shiftX = -180;
+  const world = el('g', { transform: `rotate(-9 ${W / 2} ${H / 2}) translate(${shiftX} 20)` }, svg);
 
   // Blocks: buildings and the odd park, one per cell
   const blocks = el('g', { class: 'map__blocks' }, world);
@@ -62,6 +63,8 @@ export function createMap(host, { still }) {
     const g = el('g', { class: cls }, traffic);
     el('rect', { x: -13, y: -7, width: 26, height: 14, rx: 5 }, g);
     el('rect', { x: 2, y: -5, width: 7, height: 10, rx: 2, class: 'map__glass' }, g);
+    // Turn around the car's own centre: GSAP's SVG default is the box corner, which swings the car off the road
+    gsap.set(g, { transformOrigin: '50% 50%' });
     return g;
   };
 
@@ -101,7 +104,7 @@ export function createMap(host, { still }) {
     trails.replaceChildren();
     $$hl.forEach((c) => c.remove());
     $$hl = [];
-    const { label, labels, trips, chain } = MAP[seat];
+    const { label, labels, from, trips, chain } = MAP[seat];
 
     // Pins at every destination
     const ends = [...new Set(trips.map((t) => t.at(-1).join(',')))].map((k) => k.split(',').map(Number));
@@ -114,6 +117,15 @@ export function createMap(host, { still }) {
       t.textContent = labels ? labels[k] : label;
       return g;
     });
+    if (from) {
+      const [x, y] = node(...trips[0][0]);
+      const g = el('g', { class: 'map__pin map__pin--from', transform: `translate(${x} ${y})` }, overlay);
+      el('circle', { r: 28, class: 'map__pin-ring' }, g);
+      el('circle', { r: 11, class: 'map__pin-dot' }, g);
+      const t = el('text', { x: 0, y: 50, class: 'map__pin-label', transform: 'rotate(9)' }, g);
+      t.textContent = from;
+      pins.push(g);
+    }
 
     const legs = trips.map((trip) => {
       const pts = trip.map(([ix, iy]) => node(ix, iy));
@@ -140,7 +152,7 @@ export function createMap(host, { still }) {
     let t = 0.5;
     legs.forEach((l, i) => {
       const c = chain ? cars[0] : cars[i];
-      const start = chain ? t : 0.5 + i * 0.35;
+      const start = chain ? t : 0.5 + i * (from ? 0.9 : 0.35);
       const dur = l.len / 260;
       seatTl.set(c, { x: l.pts[0][0], y: l.pts[0][1] }, start);
       if (!chain || i === 0) seatTl.to(c, { opacity: 1, duration: 0.3, ease: 'power1.out' }, start);
@@ -157,8 +169,22 @@ export function createMap(host, { still }) {
   }
   let $$hl = [];
 
+  /* Line the scenes' meeting column (12) up with a point on screen, in px from the map's left edge,
+     so the pins sit in the gap between the headline and the app card at any window width */
+  function align(px) {
+    const r = svg.getBoundingClientRect();
+    if (!r.width) return;
+    const s = Math.max(r.width / W, r.height / H);
+    const vb = (px - (r.width - W * s) / 2) / s;
+    const a = 9 * Math.PI / 180, rowY = Y0 + 8 * DY + 20, colX = X0 + 12 * DX;
+    const tx = (vb - W / 2 - (rowY - H / 2) * Math.sin(a)) / Math.cos(a) + W / 2 - colX;
+    shiftX = Math.round(Math.max(-420, Math.min(60, tx)));
+    world.setAttribute('transform', `rotate(-9 ${W / 2} ${H / 2}) translate(${shiftX} 20)`);
+  }
+
   return {
     show,
+    align,
     pause: () => clock.pause(),
     play: () => clock.play(),
     get paused() { return clock.paused(); }
